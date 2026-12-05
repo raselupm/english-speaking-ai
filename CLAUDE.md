@@ -94,6 +94,16 @@ Env vars: `PORT` (3000), `HOST` (127.0.0.1), `CLAUDE_BIN`, `CLAUDE_MODEL`, `CLAU
 SVG only – **no emoji anywhere in the UI or spoken replies**. Files in `public/icons/` (copies + catalogue in
 `docs/icons/` and `docs/ICONS.md`). Use `<span class="icon i-name"></span>`; icons are CSS masks in `currentColor`.
 
+## Two deployments
+1. **Explainer website** (Bangla, static) in `site/` → Cloudflare Pages (`npx wrangler pages deploy site --project-name <name>`).
+   Screenshots in `site/images/` are real app captures. `site/_headers` sets security/cache headers.
+2. **App on a VPS – server mode** (`AUTH_MODE=google`, see `deploy/DEPLOY.md`, `deploy/env.example`):
+   - Google sign-in (`server/auth.js`, OAuth code flow, no libraries); everything except `/login.html` needs a session.
+   - SQLite via built-in `node:sqlite` (`server/db.js`, Node ≥ 22.5): users, sessions, progress (same JSON as localStorage).
+   - `public/js/progress.js` syncs to `/api/progress` when signed in (per-user localStorage cache); `SunnyProgress.ready`.
+   - Only `ADMIN_EMAILS` can use `/api/setup/*` (the setup screen); writes need JSON + same Origin (CSRF guard).
+   - Logs carry `userId` (never email). Home mode (no AUTH_MODE) is unchanged: no login, browser-only progress.
+
 ## First-run setup screen (public/js/setup.js, server/system.js, server/settings.js)
 - Shown automatically until a brain is chosen (no `config/settings.json`), or any time with `?setup=1`;
   "Change AI brain" on the landing page reopens it.

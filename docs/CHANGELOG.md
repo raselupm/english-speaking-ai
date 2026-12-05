@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.13.0 – 2026-12-05
+- **Server mode for a VPS**: Google sign-in (`AUTH_MODE=google`), SQLite database (users, sessions, progress) with
+  built-in `node:sqlite`, progress synced per account, admin-only setup screen, login page, account chip + sign out,
+  CSRF guard, `userId` in logs. Deployment kit in `deploy/` (env example, systemd unit, Caddyfile, DEPLOY.md).
+- **Bangla explainer website** in `site/` for Cloudflare Pages: why we built it, features, how a lesson works, age tracks,
+  real screenshots, two ways to use it, installation steps with model-per-computer table, privacy, FAQ.
+- Timed talk with no speech heard → fixed gentle reply + fresh timer (the model once said "you spoke for zero").
+- Git repository initialised. Tests: 32 (new: database round-trip). `npm start` needs Node ≥ 22.5.
+
 ## 0.12.0 – 2026-12-05
 - **First-run setup screen** (neon, 3 steps): checks the computer and recommends a model for it (1B / 4B / 12B / 27B or a
   cloud API for very small PCs); lets the user choose: local model (download with live progress), **OpenRouter-compatible

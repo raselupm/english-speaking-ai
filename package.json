@@ -1,6 +1,6 @@
 {
   "name": "english-speaking-ai",
-  "version": "0.12.0",
+  "version": "0.13.0",
   "description": "Sunny – a talking, listening English speaking buddy for kids aged 4–16, powered by the local Claude Code CLI.",
   "private": true,
   "main": "server/index.js",
