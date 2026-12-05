@@ -95,7 +95,9 @@ SVG only – **no emoji anywhere in the UI or spoken replies**. Files in `public
 `docs/icons/` and `docs/ICONS.md`). Use `<span class="icon i-name"></span>`; icons are CSS masks in `currentColor`.
 
 ## Two deployments
-1. **Explainer website** (Bangla, static) in `site/` → Cloudflare Pages (`npx wrangler pages deploy site --project-name <name>`).
+1. **Explainer website** (Bangla, static) in `site/` → Cloudflare (Workers static assets – Cloudflare's successor to Pages):
+   `cd site && npx wrangler deploy` → **https://sunny-english.raselahmed7.workers.dev**. Config `site/wrangler.jsonc` (assets = this
+   folder; `.assetsignore` keeps the config private). Never run wrangler from the repo root – it would try to upload the app.
    Screenshots in `site/images/` are real app captures. `site/_headers` sets security/cache headers.
 2. **App on a VPS – server mode** (`AUTH_MODE=google`, see `deploy/DEPLOY.md`, `deploy/env.example`):
    - Google sign-in (`server/auth.js`, OAuth code flow, no libraries); everything except `/login.html` needs a session.

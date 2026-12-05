@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.13.1 – 2026-12-05
+- **Website live**: https://sunny-english.raselahmed7.workers.dev (Cloudflare Workers static assets; `site/wrangler.jsonc`,
+  Bangla 404 page). Note: `wrangler pages project create` now delegates to Workers and, run from the repo root, generated a
+  config for the app's `public/` – it failed on the 35 MB avatar (nothing deployed) and those generated files were reverted.
+- Fix: screenshots on the site were stretched (`img` had no `height:auto`); all now keep their real 1512×740 ratio.
+
 ## 0.13.0 – 2026-12-05
 - **Server mode for a VPS**: Google sign-in (`AUTH_MODE=google`), SQLite database (users, sessions, progress) with
   built-in `node:sqlite`, progress synced per account, admin-only setup screen, login page, account chip + sign out,

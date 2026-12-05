@@ -23,7 +23,7 @@
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--bg0); line-height: 1.75; font-size: 17px; overflow-x: hidden; }
-img { max-width: 100%; display: block; }
+img { max-width: 100%; height: auto; display: block; } /* height:auto keeps screenshots in their real 1512×740 ratio */
 a { color: var(--cyan); }
 h1, h2, h3 { font-family: "Baloo Da 2", "Hind Siliguri", system-ui, sans-serif; line-height: 1.25; margin: 0 0 .5em; }
 h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); }

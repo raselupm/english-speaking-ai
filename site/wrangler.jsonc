@@ -1,0 +1,11 @@
+// Cloudflare deploy config for the Bangla explainer website ONLY (static files in this folder).
+// Deploy: cd site && npx wrangler deploy   → https://sunny-english.<your-subdomain>.workers.dev
+// The app itself is NOT deployed here – it runs on the VPS (see ../deploy/DEPLOY.md).
+{
+  "name": "sunny-english",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": ".",
+    "not_found_handling": "404-page"
+  }
+}
