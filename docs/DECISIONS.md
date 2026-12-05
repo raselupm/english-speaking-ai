@@ -102,3 +102,9 @@ Easy to run on any family PC with just Node. Add a dependency only when it clear
 ## 2026-12-05 – Log everything to local JSONL
 Three streams (server/chat/client) under `logs/`, grep-able by sessionId. Logs stay on the PC
 because they contain children's speech.
+
+## SETUP_LOCKED for the public server (2026-12-06)
+On the VPS the owner wants the AI brain permanent – not even an admin account should change it from the browser (a
+stolen admin session must not be able to swap the model or point it at another API). `SETUP_LOCKED=1` blocks every
+`/api/setup/*` route before the admin check and hides the setup UI; the brain comes from env (`LLM_BACKEND`, `LLM_MODEL`).
+Changing it needs root on the server (edit `/etc/sunny.env`, restart).

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.13.3 – 2026-12-06
+- README rewritten: live links, features, home + server setup, configuration table, layout, privacy.
+- **`SETUP_LOCKED=1`** (server mode): the AI brain is fixed by env (`LLM_BACKEND`, `LLM_MODEL`, …); every `/api/setup/*`
+  call returns 403 `setup_locked` (admins too, logged as `setup_locked_blocked`), the setup screen never opens (not even
+  with `?setup=1`) and "Change AI brain" is hidden. `/api/me` reports `setupLocked`.
+- First VPS deployment: HostOmega BDIX VPS, https://english-speaking-ai.porashona.bd (Cloudflare proxy → Caddy), gemma3:4b
+  on CPU, brain locked.
+
 ## 0.13.2 – 2026-12-06
 - Website: custom domain **https://english-speaking-ai.rasel.me**; install section → "শীঘ্রই আসছে" (not released yet, no
   install commands shown); SEO + Open Graph/Twitter cards (1200×630 share image), JSON-LD, robots.txt, sitemap.xml, favicon,

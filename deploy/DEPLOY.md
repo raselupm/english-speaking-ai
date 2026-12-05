@@ -55,6 +55,8 @@ systemctl daemon-reload && systemctl enable --now sunny && systemctl reload cadd
 - Database: `/var/lib/sunny/sunny.db` (back it up: `sqlite3 /var/lib/sunny/sunny.db ".backup /root/sunny-$(date +%F).db"`).
 - Update: `cd /opt/sunny && sudo -u sunny git pull && sudo -u sunny npm ci && systemctl restart sunny`.
 - Change the brain later: sign in as admin → `https://YOUR-DOMAIN/?setup=1`.
+- Make the brain permanent: set `LLM_BACKEND`, `LLM_MODEL` and `SETUP_LOCKED=1` in `/etc/sunny.env`, then
+  `systemctl restart sunny`. The setup screen and `/api/setup/*` are then off for everyone, admins included.
 
 ## Privacy checklist (children's data)
 - Tell parents what is stored: Google name + email, lesson progress, and conversation logs on this server.

@@ -41,6 +41,8 @@ const HOST = process.env.HOST || '127.0.0.1';
 const ROOT = path.join(__dirname, '..');
 const MAX_BODY = 64 * 1024;
 const MAX_TEXT = 500;
+// SETUP_LOCKED=1: the AI brain is fixed by env (LLM_BACKEND/LLM_MODEL…) – the setup screen and /api/setup/* are off for everyone.
+const SETUP_LOCKED = /^(1|true|yes)$/i.test(process.env.SETUP_LOCKED || '');
 
 // URL prefix → directory. Longest prefix first.
 const STATIC_ROOTS = [
@@ -439,9 +441,9 @@ async function handleClientLog(req, res) {
 
 async function handleMe(req, res) {
   const user = auth.getUser(req);
-  if (!auth.ENABLED) return sendJson(res, 200, { authEnabled: false, user: { name: 'Local', isAdmin: true } });
+  if (!auth.ENABLED) return sendJson(res, 200, { authEnabled: false, setupLocked: SETUP_LOCKED, user: { name: 'Local', isAdmin: true } });
   if (!user) return sendJson(res, 401, { authEnabled: true, user: null });
-  sendJson(res, 200, { authEnabled: true, user: { name: user.name, email: user.email, picture: user.picture, isAdmin: user.isAdmin } });
+  sendJson(res, 200, { authEnabled: true, setupLocked: SETUP_LOCKED, user: { name: user.name, email: user.email, picture: user.picture, isAdmin: user.isAdmin } });
 }
 
 const MAX_PROGRESS_BYTES = 256 * 1024;
@@ -559,6 +561,10 @@ const server = http.createServer(async (req, res) => {
         return sendJson(res, 401, { error: 'sign_in_required' });
       }
       if (!sameOriginWrite(req)) return sendJson(res, 403, { error: 'bad_origin' });
+    }
+    if (pathname.startsWith('/api/setup/') && SETUP_LOCKED) {
+      log.warn('setup_locked_blocked', { reqId, path: pathname, userId: req._user ? req._user.id : undefined });
+      return sendJson(res, 403, { error: 'setup_locked' });
     }
     if (pathname.startsWith('/api/setup/') && !auth.getUser(req).isAdmin) return sendJson(res, 403, { error: 'admin_only' });
     if (req.method === 'GET' && pathname === '/api/me') return await handleMe(req, res);

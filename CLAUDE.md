@@ -107,6 +107,8 @@ SVG only – **no emoji anywhere in the UI or spoken replies**. Files in `public
    - SQLite via built-in `node:sqlite` (`server/db.js`, Node ≥ 22.5): users, sessions, progress (same JSON as localStorage).
    - `public/js/progress.js` syncs to `/api/progress` when signed in (per-user localStorage cache); `SunnyProgress.ready`.
    - Only `ADMIN_EMAILS` can use `/api/setup/*` (the setup screen); writes need JSON + same Origin (CSRF guard).
+   - `SETUP_LOCKED=1` + `LLM_BACKEND`/`LLM_MODEL` in env: brain fixed, setup screen + `/api/setup/*` off for everyone.
+   - Live: https://english-speaking-ai.porashona.bd (HostOmega VPS, locked to ollama gemma3:4b).
    - Logs carry `userId` (never email). Home mode (no AUTH_MODE) is unchanged: no login, browser-only progress.
 
 ## First-run setup screen (public/js/setup.js, server/system.js, server/settings.js)

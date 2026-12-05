@@ -1517,11 +1517,12 @@
   async function renderAccount() {
     try {
       const me = await fetch('/api/me').then((r) => r.json());
+      if (me.setupLocked) $('#change-brain').hidden = true; // SETUP_LOCKED: the brain is fixed on this server
       if (!me.authEnabled || !me.user) return;
       const box = $('#account');
       box.innerHTML = `${me.user.picture ? `<img src="${escapeHtml(me.user.picture)}" alt="" referrerpolicy="no-referrer" />` : ''}<span>${escapeHtml(me.user.name || me.user.email)}</span><button id="logout-btn" class="link-btn" type="button">Sign out</button>`;
       box.hidden = false;
-      $('#change-brain').hidden = !me.user.isAdmin;
+      $('#change-brain').hidden = !me.user.isAdmin || Boolean(me.setupLocked);
       $('#logout-btn').addEventListener('click', async () => {
         clog('logout', {});
         await fetch('/auth/logout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });

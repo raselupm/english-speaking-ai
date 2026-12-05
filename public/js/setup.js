@@ -385,6 +385,7 @@
     // Server mode: only admins may change the brain; everyone else never sees the setup screen.
     try {
       const me = await api('/api/me');
+      if (me.setupLocked) return; // SETUP_LOCKED=1: the brain is fixed by the server's env, nobody can change it here
       if (me.authEnabled && !(me.user && me.user.isAdmin)) return;
     } catch (_) {
       /* home mode */
