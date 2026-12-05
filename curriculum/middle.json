@@ -1,0 +1,752 @@
+{
+  "band": "middle",
+  "title": "30-Day Spoken English – Year 8",
+  "source": "Owner-provided 30-Day Spoken English Workbook (Year 8), adapted for a voice-only app on 2026-12-05: writing homework removed, worksheets and written tests turned into spoken questions and quizzes, no questions asking for the school's name or other personal details.",
+  "level": "Beginner to Intermediate",
+  "objectives": [
+    "Introduce themselves confidently.",
+    "Speak about family, friends and school.",
+    "Ask and answer everyday questions.",
+    "Use basic English grammar correctly.",
+    "Describe people, places and experiences.",
+    "Express feelings and opinions.",
+    "Take part in everyday conversations.",
+    "Give short presentations in English.",
+    "Speak continuously for 3–5 minutes.",
+    "Communicate without being afraid of making mistakes."
+  ],
+  "weeks": [
+    { "week": 1, "title": "Building basic English confidence", "days": [1, 7], "target": "Speak for 1–3 minutes" },
+    { "week": 2, "title": "Everyday conversations", "days": [8, 14], "target": "Have a 5-minute conversation" },
+    { "week": 3, "title": "Grammar and fluency", "days": [15, 21], "target": "Speak confidently for 5 minutes" },
+    { "week": 4, "title": "Advanced everyday speaking", "days": [22, 28], "target": "Give a 5-minute presentation" },
+    { "week": 5, "title": "Real-life challenge and final exam", "days": [29, 30], "target": "Pass the final speaking exam" }
+  ],
+  "everydaySentences": [
+    "Good morning!", "How are you today?", "I am fine, thank you.", "What are you doing?", "Where are you going?",
+    "Can you help me, please?", "Could you repeat that?", "I don't understand.", "Please speak slowly.", "What does this word mean?",
+    "May I come in?", "May I ask a question?", "I have completed my homework.", "Can I borrow your pen?", "Could you explain this again?",
+    "I am hungry.", "I am thirsty.", "I am feeling tired.", "I am getting ready.", "I will be back soon.",
+    "What is your favourite movie?", "Do you enjoy playing sports?", "What do you do in your free time?", "Would you like to join us?", "Let's go together!",
+    "I think so.", "I don't think so.", "I agree with you.", "I have a different opinion.", "That is a great idea!",
+    "Let me try.", "I can do it!", "I will do my best.", "I am learning English.", "I am improving every day.",
+    "That's interesting!", "Really?", "Are you serious?", "No problem.", "Don't worry.",
+    "See you tomorrow.", "Take care.", "Have a nice day.", "It was nice talking to you.", "Talk to you later.",
+    "Could you please show me?", "I am looking forward to it.", "That sounds wonderful.", "Thank you for your kindness.", "Have a wonderful weekend!"
+  ],
+  "wordBank": [
+    "beautiful", "friendly", "helpful", "important", "interesting", "difficult", "easy", "excited", "confident", "comfortable",
+    "intelligent", "honest", "polite", "generous", "patient", "successful", "creative", "healthy", "dangerous", "wonderful",
+    "adventure", "experience", "opportunity", "challenge", "knowledge", "education", "environment", "technology", "friendship", "happiness",
+    "confidence", "responsibility", "communication", "improvement", "achievement", "behaviour", "decision", "future", "listen", "speak",
+    "read", "write", "learn", "teach", "share", "help", "enjoy", "believe", "travel", "visit",
+    "explain", "understand", "remember", "forget", "improve", "practise", "communicate", "discuss", "answer", "question",
+    "describe", "decide", "choose", "create", "develop", "discover", "explore", "celebrate", "prepare", "complete",
+    "continue", "encourage", "achieve", "perform", "organise", "recommend", "excellent", "amazing", "fantastic", "terrible",
+    "ordinary", "surprised", "worried", "nervous", "relaxed", "curious", "exciting", "peaceful", "crowded", "delicious",
+    "expensive", "convenient", "popular", "responsible", "independent"
+  ],
+  "days": [
+    {
+      "day": 1, "title": "Introducing yourself", "type": "lesson",
+      "objective": "Introduce yourself using complete sentences.",
+      "vocabulary": [
+        { "word": "name", "example": "My name is Adam." },
+        { "word": "age", "example": "I am thirteen years old." },
+        { "word": "student", "example": "I am a student." },
+        { "word": "country", "example": "I live in Malaysia." },
+        { "word": "hobby", "example": "My hobby is reading." },
+        { "word": "favourite", "example": "My favourite subject is English." }
+      ],
+      "sentences": [
+        "Hello! My name is ___.", "I am ___ years old.", "I am a Year 8 student.", "I live in ___.",
+        "My favourite subject is ___.", "My hobby is ___.", "I enjoy spending time with my friends."
+      ],
+      "conversation": [
+        { "speaker": "A", "text": "Hello! What's your name?" },
+        { "speaker": "B", "text": "My name is Adam. What's your name?" },
+        { "speaker": "A", "text": "My name is John. How old are you?" },
+        { "speaker": "B", "text": "I am thirteen years old." },
+        { "speaker": "A", "text": "What is your favourite subject?" },
+        { "speaker": "B", "text": "My favourite subject is English." },
+        { "speaker": "A", "text": "Nice to meet you!" },
+        { "speaker": "B", "text": "Nice to meet you too!" }
+      ],
+      "questions": [
+        "What is your name?", "How old are you?", "Which country do you live in?",
+        "What is your favourite subject?", "What is your favourite hobby?"
+      ],
+      "challenges": [ { "kind": "talk", "prompt": "Speak about yourself for one minute without reading.", "seconds": 60 } ]
+    },
+    {
+      "day": 2, "title": "Talking about your family", "type": "lesson",
+      "objective": "Describe your family members.",
+      "vocabulary": [
+        { "word": "father", "example": "My father is very hardworking." },
+        { "word": "mother", "example": "My mother is very kind." },
+        { "word": "brother", "example": "I have one younger brother." },
+        { "word": "sister", "example": "My sister is a student." },
+        { "word": "parents", "example": "My parents work hard every day." },
+        { "word": "grandparents", "example": "I visit my grandparents on Sundays." },
+        { "word": "cousin", "example": "My cousin lives near my house." },
+        { "word": "uncle", "example": "My uncle is a teacher." },
+        { "word": "aunt", "example": "My aunt makes delicious cakes." },
+        { "word": "family", "example": "I love my family very much." }
+      ],
+      "sentences": [
+        "There are ___ people in my family.", "My father is very hardworking.", "My mother is very kind.",
+        "I have one younger brother.", "My sister is a student.", "We enjoy spending time together.", "I love my family very much."
+      ],
+      "conversation": [
+        { "speaker": "A", "text": "How many people are there in your family?" },
+        { "speaker": "B", "text": "There are five people in my family." },
+        { "speaker": "A", "text": "Do you have any brothers or sisters?" },
+        { "speaker": "B", "text": "Yes, I have one brother and one sister." },
+        { "speaker": "A", "text": "What does your father do?" },
+        { "speaker": "B", "text": "My father is a businessman." }
+      ],
+      "questions": [
+        "How many people are there in your family?", "Do you have any brothers or sisters?",
+        "What does your father do?", "What does your mother do?", "What do you enjoy doing with your family?"
+      ],
+      "challenges": [ { "kind": "talk", "prompt": "Talk about your family for two minutes.", "seconds": 120 } ]
+    },
+    {
+      "day": 3, "title": "My daily routine", "type": "lesson",
+      "objective": "Talk about everyday activities.",
+      "vocabulary": [
+        { "word": "wake up", "example": "I wake up at 6 AM." },
+        { "word": "brush", "example": "I brush my teeth." },
+        { "word": "shower", "example": "I take a shower." },
+        { "word": "breakfast", "example": "I have breakfast." },
+        { "word": "school", "example": "I go to school." },
+        { "word": "study", "example": "I study English." },
+        { "word": "homework", "example": "I complete my homework." },
+        { "word": "dinner", "example": "I have dinner with my family." },
+        { "word": "sleep", "example": "I go to bed at 10 PM and sleep." },
+        { "word": "exercise", "example": "I exercise in the evening." }
+      ],
+      "sentences": [
+        "I wake up at ___.", "I brush my teeth.", "I take a shower.", "I have breakfast.", "I go to school.",
+        "I complete my homework.", "I have dinner with my family.", "I go to bed at ___."
+      ],
+      "grammar": {
+        "title": "Present simple",
+        "explanation": "Use the present simple for habits and routines. Add s or es to most verbs with he, she or it.",
+        "examples": ["I play football.", "She plays football.", "They study English.", "He studies English."]
+      },
+      "questions": [
+        "I ___ up at 6 AM. (wake)", "She ___ to school every day. (go)", "He ___ football after school. (play)",
+        "I ___ my homework in the evening. (do)", "My mother ___ dinner. (cook)"
+      ],
+      "challenges": [ { "kind": "talk", "prompt": "Describe your daily routine for two minutes.", "seconds": 120 } ]
+    },
+    {
+      "day": 4, "title": "Talking about school", "type": "lesson",
+      "objective": "Describe your school, subjects and teachers.",
+      "vocabulary": [
+        { "word": "classroom", "example": "My classroom is clean and comfortable." },
+        { "word": "teacher", "example": "My teachers are helpful." },
+        { "word": "student", "example": "There are thirty students in my class." },
+        { "word": "subject", "example": "My favourite subject is Science." },
+        { "word": "examination", "example": "I study hard for my examination." },
+        { "word": "homework", "example": "We get homework every day." },
+        { "word": "library", "example": "I read books in the library." },
+        { "word": "playground", "example": "We play in the playground." },
+        { "word": "timetable", "example": "My timetable has six lessons a day." },
+        { "word": "lesson", "example": "My first lesson is English." }
+      ],
+      "sentences": [
+        "My school is very beautiful.", "I enjoy studying English.", "My favourite subject is ___.",
+        "My classroom is clean and comfortable.", "I play with my friends during break time.", "My teachers are helpful.", "I want to improve my English."
+      ],
+      "conversation": [
+        { "speaker": "A", "text": "What is your favourite subject?" },
+        { "speaker": "B", "text": "My favourite subject is Mathematics." },
+        { "speaker": "A", "text": "Why do you like it?" },
+        { "speaker": "B", "text": "Because I enjoy solving problems." },
+        { "speaker": "A", "text": "Who is your favourite teacher?" },
+        { "speaker": "B", "text": "My English teacher is my favourite." }
+      ],
+      "questions": [
+        "What is your favourite subject?", "Why do you like it?", "What do you usually do during break time?", "What do you like most about your school?"
+      ],
+      "challenges": [ { "kind": "talk", "prompt": "Describe your school for two minutes. You don't need to say its name.", "seconds": 120 } ]
+    },
+    {
+      "day": 5, "title": "Talking about hobbies", "type": "lesson",
+      "objective": "Talk about what you like doing in your free time.",
+      "vocabulary": [
+        { "word": "reading", "example": "My favourite hobby is reading." },
+        { "word": "swimming", "example": "I go swimming on Saturdays." },
+        { "word": "cycling", "example": "Cycling keeps me fit." },
+        { "word": "drawing", "example": "I usually draw in my free time." },
+        { "word": "singing", "example": "I love singing with my sister." },
+        { "word": "dancing", "example": "She enjoys dancing." },
+        { "word": "cooking", "example": "Cooking with my mother is fun." },
+        { "word": "travelling", "example": "I want to try travelling to new places." },
+        { "word": "football", "example": "I enjoy playing football." },
+        { "word": "photography", "example": "Photography is a creative hobby." }
+      ],
+      "sentences": [
+        "My favourite hobby is ___.", "I enjoy playing football.", "I like watching movies.", "I love listening to music.",
+        "I usually draw in my free time.", "My hobby makes me happy.", "I want to learn new hobbies."
+      ],
+      "grammar": {
+        "title": "Like, love and enjoy + -ing",
+        "explanation": "After like, love and enjoy we usually use the -ing form of the verb.",
+        "examples": ["I like swimming.", "I love reading books.", "I enjoy playing football.", "She likes dancing.", "He enjoys drawing."]
+      },
+      "questions": [
+        "What do you enjoy doing?", "What is your favourite hobby?", "What do you like doing, and why?",
+        "What do you usually do in your free time?", "What new hobby do you want to learn?"
+      ],
+      "challenges": [ { "kind": "talk", "prompt": "Talk about three hobbies you enjoy.", "seconds": 90 } ]
+    },
+    {
+      "day": 6, "title": "Asking questions", "type": "lesson",
+      "objective": "Ask everyday questions with question words.",
+      "vocabulary": [
+        { "word": "what", "example": "What is your name?" },
+        { "word": "where", "example": "Where do you live?" },
+        { "word": "when", "example": "When is your birthday?" },
+        { "word": "why", "example": "Why do you like English?" },
+        { "word": "who", "example": "Who is your best friend?" },
+        { "word": "which", "example": "Which subject do you prefer?" },
+        { "word": "how", "example": "How are you today?" }
+      ],
+      "sentences": ["What is your favourite food?", "Where do you live?", "Why do you like it?", "Because it is delicious."],
+      "conversation": [
+        { "speaker": "A", "text": "Where do you live?" },
+        { "speaker": "B", "text": "I live in Malaysia." },
+        { "speaker": "A", "text": "What is your favourite food?" },
+        { "speaker": "B", "text": "My favourite food is fried rice." },
+        { "speaker": "A", "text": "Why do you like it?" },
+        { "speaker": "B", "text": "Because it is delicious." }
+      ],
+      "questions": [
+        "Make a question for this answer: My name is Sarah.",
+        "Make a question for this answer: I live in Kuala Lumpur.",
+        "Make a question for this answer: My favourite subject is English.",
+        "Make a question for this answer: I am thirteen years old.",
+        "Make a question for this answer: I play football after school."
+      ],
+      "challenges": [ { "kind": "questions", "prompt": "Ask Sunny ten questions in English, using different question words.", "count": 10 } ]
+    },
+    {
+      "day": 7, "title": "Week 1 speaking test", "type": "assessment",
+      "objective": "Show what you learned in Week 1.",
+      "vocabulary": [
+        { "word": "name" }, { "word": "family" }, { "word": "wake up" }, { "word": "favourite" }, { "word": "hobby" }, { "word": "where" }
+      ],
+      "sentences": ["My name is ___.", "There are ___ people in my family.", "I wake up at ___.", "My favourite subject is ___."],
+      "quiz": [
+        "She ___ to school every day. (go)", "He ___ football. (play)", "My name ___ John. (be)",
+        "I ___ thirteen years old. (be)", "They ___ English. (study)"
+      ],
+      "selfCheck": [
+        "I can introduce myself.", "I can talk about my family.", "I can describe my daily routine.",
+        "I can talk about my school.", "I can ask simple questions."
+      ],
+      "challenges": [
+        { "kind": "talk", "prompt": "Introduce yourself.", "seconds": 60 },
+        { "kind": "talk", "prompt": "Talk about your family.", "seconds": 60 },
+        { "kind": "talk", "prompt": "Describe your daily routine.", "seconds": 60 },
+        { "kind": "talk", "prompt": "Talk about your school.", "seconds": 60 },
+        { "kind": "questions", "prompt": "Ask Sunny five questions.", "count": 5 }
+      ]
+    },
+    {
+      "day": 8, "title": "Talking about food", "type": "lesson",
+      "objective": "Talk about food and order something to eat and drink.",
+      "vocabulary": [
+        { "word": "breakfast", "example": "I usually have breakfast at 7 AM." },
+        { "word": "lunch", "example": "I have lunch at school." },
+        { "word": "dinner", "example": "We eat dinner together." },
+        { "word": "vegetables", "example": "Vegetables are good for you." },
+        { "word": "fruits", "example": "I enjoy eating fruits." },
+        { "word": "delicious", "example": "This food is delicious." },
+        { "word": "spicy", "example": "I don't like spicy food." },
+        { "word": "sweet", "example": "This cake is very sweet." },
+        { "word": "hungry", "example": "I am hungry." },
+        { "word": "thirsty", "example": "I am thirsty." }
+      ],
+      "sentences": [
+        "I am hungry.", "I am thirsty.", "My favourite food is ___.", "I enjoy eating fruits.",
+        "This food is delicious.", "I don't like spicy food.", "I would like some ___, please."
+      ],
+      "conversation": [
+        { "speaker": "A", "text": "What would you like to eat?" },
+        { "speaker": "B", "text": "I would like some rice and chicken." },
+        { "speaker": "A", "text": "Would you like something to drink?" },
+        { "speaker": "B", "text": "Yes, please. I would like some orange juice." }
+      ],
+      "questions": [
+        "What is your favourite food?", "What do you usually eat for breakfast?", "Do you like vegetables?",
+        "What is your favourite fruit?", "Can you cook anything?"
+      ],
+      "challenges": [ { "kind": "talk", "prompt": "Talk about your favourite food for two minutes.", "seconds": 120 } ]
+    },
+    {
+      "day": 9, "title": "Talking about weather", "type": "lesson",
+      "objective": "Describe the weather and say how you feel about it.",
+      "vocabulary": [
+        { "word": "sunny", "example": "It is sunny today." },
+        { "word": "rainy", "example": "I love rainy days." },
+        { "word": "cloudy", "example": "The sky is cloudy." },
+        { "word": "windy", "example": "It is very windy this afternoon." },
+        { "word": "stormy", "example": "Last night was stormy." },
+        { "word": "hot", "example": "The weather is very hot." },
+        { "word": "cold", "example": "It is cold in the morning." },
+        { "word": "warm", "example": "It is warm and pleasant." },
+        { "word": "cool", "example": "The evening is cool." },
+        { "word": "temperature", "example": "The temperature is thirty degrees." }
+      ],
+      "sentences": [
+        "It is sunny today.", "The weather is very hot.", "It is raining outside.", "I love rainy days.",
+        "The sky is cloudy.", "I hope it doesn't rain tomorrow."
+      ],
+      "conversation": [
+        { "speaker": "A", "text": "How is the weather today?" },
+        { "speaker": "B", "text": "It is sunny and quite warm." },
+        { "speaker": "A", "text": "Do you like rainy weather?" },
+        { "speaker": "B", "text": "Yes, I enjoy listening to the rain." }
+      ],
+      "questions": ["How is the weather today?", "Do you like rainy weather? Why?", "What do you do on a hot day?"],
+      "challenges": [ { "kind": "talk", "prompt": "Describe today's weather in at least five sentences.", "seconds": 60 } ]
+    },
+    {
+      "day": 10, "title": "Shopping conversation", "type": "lesson",
+      "objective": "Buy something in a shop and ask about price and size.",
+      "vocabulary": [
+        { "word": "price", "example": "What is the price of this bag?" },
+        { "word": "money", "example": "I saved my money." },
+        { "word": "cash", "example": "Can I pay in cash?" },
+        { "word": "expensive", "example": "That is too expensive." },
+        { "word": "cheap", "example": "This shirt is cheap." },
+        { "word": "discount", "example": "Is there any discount?" },
+        { "word": "size", "example": "Do you have a smaller size?" },
+        { "word": "colour", "example": "Do you have it in blue colour?" },
+        { "word": "receipt", "example": "Here is your receipt." },
+        { "word": "customer", "example": "The customer is buying a shirt." }
+      ],
+      "sentences": [
+        "How much is this?", "Can I try it on?", "Do you have a smaller size?", "Is there any discount?",
+        "That is too expensive.", "I would like to buy this.", "Can I pay by card?"
+      ],
+      "conversation": [
+        { "speaker": "Customer", "text": "Excuse me, how much is this shirt?" },
+        { "speaker": "Shopkeeper", "text": "It is 35 ringgit." },
+        { "speaker": "Customer", "text": "Do you have a larger size?" },
+        { "speaker": "Shopkeeper", "text": "Yes, we do." },
+        { "speaker": "Customer", "text": "Can I try it on?" },
+        { "speaker": "Shopkeeper", "text": "Certainly." },
+        { "speaker": "Customer", "text": "Thank you. I'll take it." }
+      ],
+      "challenges": [ { "kind": "roleplay", "prompt": "Role-play: you are the customer and Sunny is the shopkeeper. Buy a shirt.", "turns": 4, "role": "shopkeeper" } ]
+    },
+    {
+      "day": 11, "title": "Talking about friends", "type": "lesson",
+      "objective": "Describe your best friend.",
+      "vocabulary": [
+        { "word": "friendly", "example": "He is very friendly." },
+        { "word": "helpful", "example": "She is always helpful." },
+        { "word": "honest", "example": "My friend is honest." },
+        { "word": "funny", "example": "He is so funny." },
+        { "word": "kind", "example": "She is kind to everyone." },
+        { "word": "intelligent", "example": "He is very intelligent." },
+        { "word": "polite", "example": "She is polite to teachers." },
+        { "word": "loyal", "example": "A loyal friend never leaves you." },
+        { "word": "cheerful", "example": "She is always cheerful." },
+        { "word": "hardworking", "example": "He is hardworking." }
+      ],
+      "sentences": [
+        "My best friend's name is ___.", "He is very friendly.", "We study in the same school.",
+        "We play football together.", "He always helps me.", "We enjoy spending time together."
+      ],
+      "questions": ["Who is your best friend?", "What is your best friend like?", "What do you do together?"],
+      "challenges": [ { "kind": "talk", "prompt": "Describe your best friend for two minutes.", "seconds": 120 } ]
+    },
+    {
+      "day": 12, "title": "Asking for directions", "type": "lesson",
+      "objective": "Ask for and give directions.",
+      "vocabulary": [
+        { "word": "excuse me", "example": "Excuse me, where is the nearest bus stop?" },
+        { "word": "straight", "example": "Go straight ahead." },
+        { "word": "left", "example": "Turn left." },
+        { "word": "right", "example": "Turn right." },
+        { "word": "next to", "example": "It is next to the school." },
+        { "word": "opposite", "example": "It is opposite the supermarket." },
+        { "word": "far", "example": "Is it far from here?" }
+      ],
+      "sentences": [
+        "Excuse me, where is the nearest bus stop?", "How can I get to the library?", "Go straight ahead.", "Turn left.",
+        "Turn right.", "It is next to the school.", "It is opposite the supermarket.", "Thank you for your help."
+      ],
+      "conversation": [
+        { "speaker": "A", "text": "Excuse me, how can I get to the library?" },
+        { "speaker": "B", "text": "Go straight ahead and turn left." },
+        { "speaker": "A", "text": "Is it far from here?" },
+        { "speaker": "B", "text": "No, it is just five minutes away." },
+        { "speaker": "A", "text": "Thank you!" },
+        { "speaker": "B", "text": "You're welcome!" }
+      ],
+      "challenges": [ { "kind": "roleplay", "prompt": "Role-play: Sunny is a visitor who is lost. Give Sunny directions to a place in your town.", "turns": 4, "role": "lost visitor" } ]
+    },
+    {
+      "day": 13, "title": "Talking about feelings", "type": "lesson",
+      "objective": "Say how you feel and explain why.",
+      "vocabulary": [
+        { "word": "happy", "example": "I am happy today." },
+        { "word": "sad", "example": "I feel sad when my friend is away." },
+        { "word": "excited", "example": "I am excited about the holidays." },
+        { "word": "nervous", "example": "I feel nervous before examinations." },
+        { "word": "angry", "example": "I get angry when people are rude." },
+        { "word": "tired", "example": "I feel tired after school." },
+        { "word": "bored", "example": "I feel bored on rainy afternoons." },
+        { "word": "confident", "example": "I feel confident when I practise English." },
+        { "word": "worried", "example": "I am worried about the test." },
+        { "word": "surprised", "example": "I was surprised by the gift." }
+      ],
+      "sentences": [
+        "I am happy today.", "I feel nervous before examinations.", "I am excited about the holidays.",
+        "I feel tired after school.", "I am proud of myself.", "I feel confident when I practise English."
+      ],
+      "questions": [
+        "When do you feel happy?", "When do you feel nervous?", "What are you excited about?",
+        "When do you feel tired?", "When do you feel proud?"
+      ],
+      "challenges": [ { "kind": "talk", "prompt": "Talk about your feelings this week and explain why you felt that way.", "seconds": 90 } ]
+    },
+    {
+      "day": 14, "title": "Week 2 speaking test", "type": "assessment",
+      "objective": "Show you can handle everyday conversations.",
+      "vocabulary": [ { "word": "hungry" }, { "word": "weather" }, { "word": "how much" }, { "word": "friendly" }, { "word": "turn left" }, { "word": "nervous" } ],
+      "sentences": ["I would like ___, please.", "How much is this?", "Excuse me, how can I get to ___?", "I feel ___ because ___."],
+      "selfCheck": [
+        "I can order food.", "I can buy clothes in a shop.", "I can meet a new friend.",
+        "I can ask for directions.", "I can talk about my feelings."
+      ],
+      "challenges": [
+        { "kind": "roleplay", "prompt": "Role-play: order food at a restaurant. Sunny is the waiter.", "turns": 3, "role": "waiter" },
+        { "kind": "roleplay", "prompt": "Role-play: buy clothes at a shopping mall. Sunny is the shop assistant.", "turns": 3, "role": "shop assistant" },
+        { "kind": "roleplay", "prompt": "Role-play: meet a new friend. Sunny is a new student.", "turns": 3, "role": "new student" },
+        { "kind": "talk", "prompt": "Speak about your everyday life.", "seconds": 180 }
+      ]
+    },
+    {
+      "day": 15, "title": "Present, past and future", "type": "lesson",
+      "objective": "Talk about yesterday, today and tomorrow with the right tense.",
+      "vocabulary": [
+        { "word": "yesterday", "example": "I played football yesterday." },
+        { "word": "tomorrow", "example": "I will play football tomorrow." },
+        { "word": "played", "example": "I played football." },
+        { "word": "went", "example": "I went to school." },
+        { "word": "ate", "example": "I ate rice." },
+        { "word": "will", "example": "I will go to school." }
+      ],
+      "sentences": ["I play football.", "I played football yesterday.", "I will play football tomorrow.", "I go to school. I went to school. I will go to school."],
+      "grammar": {
+        "title": "Present, past and future tense",
+        "explanation": "Present for habits, past for finished actions (often -ed, some verbs change), future with will + verb.",
+        "examples": ["I eat rice. I ate rice. I will eat rice.", "I go to school. I went to school. I will go to school."]
+      },
+      "questions": [
+        "Say it in the past and future: I play football.", "Say it in the past and future: I study English.",
+        "Say it in the past and future: I watch television.", "Say it in the past and future: I visit my grandmother.",
+        "Say it in the past and future: I read books."
+      ],
+      "challenges": [ { "kind": "talk", "prompt": "Talk about what you did yesterday and what you will do tomorrow.", "seconds": 120 } ]
+    },
+    {
+      "day": 16, "title": "WH questions", "type": "lesson",
+      "objective": "Form questions correctly with do/does and question words.",
+      "vocabulary": [
+        { "word": "what", "example": "What do you like?" },
+        { "word": "where", "example": "Where do you study?" },
+        { "word": "when", "example": "When do you wake up?" },
+        { "word": "why", "example": "Why are you happy?" },
+        { "word": "who", "example": "Who is your best friend?" },
+        { "word": "which", "example": "Which colour do you prefer?" },
+        { "word": "how", "example": "How do you go to school?" }
+      ],
+      "sentences": ["What do you like?", "Where do you study?", "When do you wake up?", "How do you go to school?"],
+      "grammar": {
+        "title": "Question word + do/does + subject + verb",
+        "explanation": "Most questions use a question word, then do or does, then the person, then the verb. With be, put is or are after the question word.",
+        "examples": ["Where do you study?", "What does she like?", "Why are you happy?"]
+      },
+      "challenges": [ { "kind": "questions", "prompt": "Ask Sunny fifteen different questions.", "count": 15 } ]
+    },
+    {
+      "day": 17, "title": "Describing people", "type": "lesson",
+      "objective": "Describe what people look like and what they are like.",
+      "vocabulary": [
+        { "word": "tall", "example": "My brother is tall." },
+        { "word": "short", "example": "My grandmother is short." },
+        { "word": "young", "example": "My teacher is young." },
+        { "word": "old", "example": "My grandfather is old but strong." },
+        { "word": "friendly", "example": "She is friendly to everyone." },
+        { "word": "polite", "example": "He is always polite." },
+        { "word": "generous", "example": "My aunt is generous." },
+        { "word": "intelligent", "example": "My friend is intelligent." },
+        { "word": "hardworking", "example": "He is hardworking and helpful." },
+        { "word": "confident", "example": "She is confident when she speaks." }
+      ],
+      "sentences": [
+        "My best friend is a very kind person.", "He is hardworking and helpful.", "He always makes me laugh.",
+        "He is very good at ___.", "I enjoy spending time with him."
+      ],
+      "questions": ["Describe your best friend.", "Describe your favourite teacher.", "Describe someone in your family."],
+      "challenges": [ { "kind": "talk", "prompt": "Describe one person for two minutes without reading.", "seconds": 120 } ]
+    },
+    {
+      "day": 18, "title": "Describing places", "type": "lesson",
+      "objective": "Describe places you know and like.",
+      "vocabulary": [
+        { "word": "beautiful", "example": "My hometown is a beautiful place." },
+        { "word": "peaceful", "example": "The park is peaceful in the morning." },
+        { "word": "crowded", "example": "The market is crowded on Saturdays." },
+        { "word": "clean", "example": "My bedroom is clean." },
+        { "word": "modern", "example": "The new library is modern." },
+        { "word": "historical", "example": "We visited a historical building." },
+        { "word": "interesting", "example": "The museum is interesting." },
+        { "word": "comfortable", "example": "My bed is comfortable." },
+        { "word": "exciting", "example": "The theme park is exciting." },
+        { "word": "popular", "example": "This beach is very popular." }
+      ],
+      "sentences": [
+        "My hometown is a beautiful place.", "There are many shops, restaurants and parks.", "The people are friendly.",
+        "I enjoy spending time with my family there."
+      ],
+      "questions": ["Describe your school.", "Describe your bedroom.", "Describe your hometown.", "Describe your favourite holiday place."],
+      "challenges": [ { "kind": "talk", "prompt": "Describe your favourite place for three minutes.", "seconds": 180 } ]
+    },
+    {
+      "day": 19, "title": "Expressing opinions", "type": "lesson",
+      "objective": "Give your opinion and explain why.",
+      "vocabulary": [
+        { "word": "I think", "example": "I think English is very important." },
+        { "word": "in my opinion", "example": "In my opinion, sports are fun." },
+        { "word": "I believe", "example": "I believe reading is useful." },
+        { "word": "agree", "example": "I agree with you." },
+        { "word": "disagree", "example": "I disagree because homework takes time." },
+        { "word": "prefer", "example": "I prefer books to games." },
+        { "word": "because", "example": "I like it because it is useful." }
+      ],
+      "sentences": ["I think...", "In my opinion...", "I believe...", "I agree with you.", "I disagree because...", "I prefer...", "I feel that..."],
+      "questions": [
+        "Is English important for students?", "Are mobile phones useful?", "Is playing sports important?",
+        "Should students read books every day?", "Is homework necessary?"
+      ],
+      "challenges": [ { "kind": "talk", "prompt": "Choose two of the questions and explain your opinions with reasons.", "seconds": 120 } ]
+    },
+    {
+      "day": 20, "title": "Past experiences", "type": "lesson",
+      "objective": "Tell a story about something that happened to you.",
+      "vocabulary": [
+        { "word": "yesterday", "example": "Yesterday, I went shopping." },
+        { "word": "last week", "example": "Last week, I visited my grandparents." },
+        { "word": "recently", "example": "I recently started swimming." },
+        { "word": "suddenly", "example": "Suddenly, it started to rain." },
+        { "word": "finally", "example": "Finally, we arrived home." },
+        { "word": "enjoyed", "example": "I enjoyed my holiday very much." },
+        { "word": "visited", "example": "We visited the zoo." },
+        { "word": "travelled", "example": "We travelled by train." }
+      ],
+      "sentences": ["Yesterday, I went shopping.", "Last weekend, I visited my grandparents.", "I watched a movie last night.", "I enjoyed my holiday very much."],
+      "questions": ["When did it happen?", "Where were you?", "Who was with you?", "What happened?", "How did you feel?"],
+      "challenges": [ { "kind": "talk", "prompt": "Speak for three minutes about your last weekend: when, where, who, what happened and how you felt.", "seconds": 180 } ]
+    },
+    {
+      "day": 21, "title": "Week 3 speaking test", "type": "assessment",
+      "objective": "Use the right tenses and speak continuously.",
+      "vocabulary": [ { "word": "every day" }, { "word": "yesterday" }, { "word": "tomorrow" }, { "word": "will" }, { "word": "I think" }, { "word": "favourite" } ],
+      "sentences": ["Every day I ___.", "Yesterday I ___.", "Tomorrow I will ___.", "I think learning English is ___ because ___."],
+      "quiz": [
+        "She ___ to school every day. go, goes or going?", "Yesterday, I ___ football. play, plays or played?",
+        "Tomorrow, we ___ visit our grandparents. will, did or are?", "He ___ English every evening. study, studies or studying?",
+        "They ___ happy yesterday. was, were or is?"
+      ],
+      "challenges": [
+        { "kind": "talk", "prompt": "Describe your daily routine.", "seconds": 60 },
+        { "kind": "talk", "prompt": "Talk about yesterday.", "seconds": 60 },
+        { "kind": "talk", "prompt": "Explain your plans for tomorrow.", "seconds": 60 },
+        { "kind": "talk", "prompt": "Describe your favourite place and give your opinion about learning English.", "seconds": 120 }
+      ]
+    },
+    {
+      "day": 22, "title": "Telephone conversations", "type": "lesson",
+      "objective": "Start, hold and end a phone call politely.",
+      "vocabulary": [
+        { "word": "may I speak to", "example": "Hello, may I speak to Sarah?" },
+        { "word": "who is calling", "example": "Who is calling, please?" },
+        { "word": "speaking", "example": "This is John speaking." },
+        { "word": "call you later", "example": "Can I call you later?" },
+        { "word": "hold on", "example": "Please hold on." },
+        { "word": "thank you for calling", "example": "Thank you for calling." },
+        { "word": "talk to you later", "example": "Talk to you later." }
+      ],
+      "sentences": ["Hello, may I speak to ___?", "Who is calling, please?", "This is ___ speaking.", "Can I call you later?", "Please hold on.", "Thank you for calling."],
+      "conversation": [
+        { "speaker": "A", "text": "Hello, may I speak to Sarah?" },
+        { "speaker": "B", "text": "Speaking. Who is this?" },
+        { "speaker": "A", "text": "Hi Sarah, this is Emma." },
+        { "speaker": "B", "text": "Hi Emma! How are you?" },
+        { "speaker": "A", "text": "I'm fine, thank you. Are you free this afternoon?" },
+        { "speaker": "B", "text": "Yes, I am. Why?" },
+        { "speaker": "A", "text": "Would you like to study together?" },
+        { "speaker": "B", "text": "That sounds great!" }
+      ],
+      "challenges": [ { "kind": "roleplay", "prompt": "Role-play a phone call: call Sunny and invite Sunny to study together.", "turns": 5, "role": "friend answering the phone" } ]
+    },
+    {
+      "day": 23, "title": "Making plans", "type": "lesson",
+      "objective": "Invite someone, accept or refuse politely, and agree a time.",
+      "vocabulary": [
+        { "word": "this weekend", "example": "What are you doing this weekend?" },
+        { "word": "would you like to", "example": "Would you like to go to the cinema?" },
+        { "word": "good idea", "example": "That sounds like a good idea." },
+        { "word": "I'm afraid I can't", "example": "I'm afraid I can't come." },
+        { "word": "let's meet", "example": "Let's meet at 3 PM." },
+        { "word": "looking forward", "example": "I am looking forward to it." }
+      ],
+      "sentences": [
+        "What are you doing this weekend?", "Would you like to go to the cinema?", "That sounds like a good idea.",
+        "I'm afraid I can't.", "Let's meet at ___.", "See you there!", "I am looking forward to it."
+      ],
+      "challenges": [ { "kind": "roleplay", "prompt": "Role-play: make plans with Sunny for the school holiday.", "turns": 5, "role": "friend" } ]
+    },
+    {
+      "day": 24, "title": "Talking about technology", "type": "lesson",
+      "objective": "Discuss how you use technology and its good and bad sides.",
+      "vocabulary": [
+        { "word": "smartphone", "example": "I use my smartphone every day." },
+        { "word": "computer", "example": "We use computers at school." },
+        { "word": "internet", "example": "The internet is useful for students." },
+        { "word": "website", "example": "This website helps me learn." },
+        { "word": "application", "example": "My favourite application is a drawing app." },
+        { "word": "social media", "example": "Social media has some disadvantages." },
+        { "word": "artificial intelligence", "example": "Artificial intelligence can help us learn." },
+        { "word": "online learning", "example": "Online learning is flexible." },
+        { "word": "technology", "example": "Technology helps education." }
+      ],
+      "sentences": ["I use my smartphone to ___.", "The internet is useful because ___.", "One disadvantage of social media is ___."],
+      "questions": [
+        "How often do you use a smartphone?", "What is your favourite application?", "Is the internet useful for students?",
+        "What are the disadvantages of social media?", "How does technology help education?"
+      ],
+      "challenges": [ { "kind": "talk", "prompt": "Speak for three minutes about technology.", "seconds": 180 } ]
+    },
+    {
+      "day": 25, "title": "Storytelling", "type": "lesson",
+      "objective": "Tell a story with a clear beginning, middle and end.",
+      "vocabulary": [
+        { "word": "once upon a time", "example": "Once upon a time, there was a lost puppy." },
+        { "word": "one beautiful morning", "example": "One beautiful morning, we went to the beach." },
+        { "word": "suddenly", "example": "Suddenly, we heard a loud noise." },
+        { "word": "after that", "example": "After that, we went home." },
+        { "word": "a few minutes later", "example": "A few minutes later, the rain stopped." },
+        { "word": "finally", "example": "Finally, we found the key." },
+        { "word": "at the end", "example": "At the end, everyone was happy." }
+      ],
+      "sentences": ["Once upon a time...", "One beautiful morning...", "Suddenly...", "After that...", "A few minutes later...", "Finally..."],
+      "questions": ["Choose a story: A Lost Puppy, An Exciting School Trip, A Day I Will Never Forget, The Mysterious Box, or My Best Birthday."],
+      "challenges": [ { "kind": "talk", "prompt": "Tell your story aloud for three minutes.", "seconds": 180 } ]
+    },
+    {
+      "day": 26, "title": "Problem-solving conversations", "type": "lesson",
+      "objective": "Explain a problem and work out a solution together.",
+      "vocabulary": [
+        { "word": "what's wrong", "example": "What's wrong?" },
+        { "word": "can't find", "example": "I can't find my school bag." },
+        { "word": "last see", "example": "Where did you last see it?" },
+        { "word": "left it", "example": "I think I left it in the classroom." },
+        { "word": "don't worry", "example": "Don't worry. Let's look for it." },
+        { "word": "thank you for helping", "example": "Thank you for helping me." }
+      ],
+      "sentences": ["What's wrong?", "I can't find my ___.", "Where did you last see it?", "Don't worry.", "Thank you for helping me."],
+      "conversation": [
+        { "speaker": "A", "text": "What's wrong?" },
+        { "speaker": "B", "text": "I can't find my school bag." },
+        { "speaker": "A", "text": "Where did you last see it?" },
+        { "speaker": "B", "text": "I think I left it in the classroom." },
+        { "speaker": "A", "text": "Don't worry. Let's go and look for it." },
+        { "speaker": "B", "text": "Thank you for helping me." }
+      ],
+      "questions": ["Losing your mobile phone", "Forgetting your homework", "Missing the school bus", "Helping a friend", "Preparing for an examination"],
+      "challenges": [
+        { "kind": "roleplay", "prompt": "Role-play: you lost your mobile phone. Sunny is your friend helping you.", "turns": 3, "role": "helpful friend" },
+        { "kind": "roleplay", "prompt": "Role-play: you missed the school bus. Sunny is your parent.", "turns": 3, "role": "parent" }
+      ]
+    },
+    {
+      "day": 27, "title": "Giving a presentation", "type": "lesson",
+      "objective": "Give a short structured presentation without reading.",
+      "vocabulary": [
+        { "word": "good morning, everyone", "example": "Good morning, everyone." },
+        { "word": "today I would like to talk about", "example": "Today, I would like to talk about my favourite hobby." },
+        { "word": "first", "example": "First, I play football after school." },
+        { "word": "also", "example": "It also teaches me teamwork." },
+        { "word": "because", "example": "I enjoy it because it makes me happy." },
+        { "word": "thank you for listening", "example": "Thank you for listening." }
+      ],
+      "sentences": ["Good morning, everyone.", "Today, I would like to talk about ___.", "I really enjoy this because ___.", "Thank you for listening."],
+      "questions": ["Choose a topic: My Dream Job, My Favourite Country, My Best Friend, My School, My Future Goals, or Why Education Is Important."],
+      "challenges": [ { "kind": "talk", "prompt": "Give a two-minute presentation without reading.", "seconds": 120 } ]
+    },
+    {
+      "day": 28, "title": "Debate and discussion", "type": "lesson",
+      "objective": "Argue for your opinion and respond politely to other views.",
+      "vocabulary": [
+        { "word": "I strongly believe", "example": "I strongly believe that sports are important." },
+        { "word": "I agree because", "example": "I agree because books help us think." },
+        { "word": "I understand your point, but", "example": "I understand your point, but phones are useful too." },
+        { "word": "let me explain", "example": "Let me explain my opinion." },
+        { "word": "interesting point", "example": "That's an interesting point." },
+        { "word": "different point of view", "example": "I have a different point of view." }
+      ],
+      "sentences": ["I strongly believe that ___.", "I understand your point, but ___.", "Let me explain my opinion.", "I respect your opinion."],
+      "questions": [
+        "Books are better than mobile phones.", "Homework should be limited.", "Sports are important for students.",
+        "School uniforms should be compulsory.", "Learning English is important for the future."
+      ],
+      "challenges": [
+        { "kind": "talk", "prompt": "Choose one debate topic. Give your opinion, two reasons and a conclusion.", "seconds": 120 },
+        { "kind": "roleplay", "prompt": "Debate: Sunny takes the other side. Respond to Sunny's opinion politely.", "turns": 3, "role": "debate opponent" }
+      ]
+    },
+    {
+      "day": 29, "title": "Real-life English challenge", "type": "assessment",
+      "objective": "Use English for everyday real-life situations.",
+      "vocabulary": [ { "word": "good morning" }, { "word": "breakfast" }, { "word": "favourite movie" }, { "word": "tomorrow" }, { "word": "plans" } ],
+      "sentences": ["Good morning! How are you?", "For breakfast I had ___.", "My favourite movie is ___ because ___.", "Tomorrow I will ___."],
+      "selfCheck": [
+        "Greet your family in English.", "Talk about your breakfast in English.", "Ask someone five questions in English.",
+        "Describe your school in English.", "Talk about your favourite movie.", "Describe your plans for tomorrow."
+      ],
+      "questions": [
+        "What was the easiest conversation?", "What was the most difficult conversation?", "Which new words did you learn?",
+        "What mistakes did you notice?", "What do you want to improve?"
+      ],
+      "challenges": [
+        { "kind": "talk", "prompt": "Greet Sunny and talk about your breakfast today.", "seconds": 45 },
+        { "kind": "questions", "prompt": "Ask Sunny five questions.", "count": 5 },
+        { "kind": "talk", "prompt": "Talk about your favourite movie and your plans for tomorrow.", "seconds": 180 }
+      ]
+    },
+    {
+      "day": 30, "title": "Final speaking exam", "type": "assessment",
+      "objective": "Show you can speak confidently about yourself, your life and your opinions.",
+      "vocabulary": [ { "word": "my name is" }, { "word": "family" }, { "word": "every day" }, { "word": "hobby" }, { "word": "future" }, { "word": "important" }, { "word": "because" } ],
+      "sentences": ["Let me introduce myself.", "In my free time, I ___.", "In the future, I want to ___.", "Learning English is important because ___."],
+      "challenges": [
+        { "kind": "talk", "prompt": "Test 1: Introduce yourself – your name and age, family, school, hobbies, favourite subject and future goals.", "seconds": 120 },
+        { "kind": "talk", "prompt": "Test 2: Talk about your daily routine, school activities, favourite activities and weekend plans.", "seconds": 120 },
+        { "kind": "roleplay", "prompt": "Test 3: Have a conversation with Sunny about school, friends, food, sports and hobbies.", "turns": 6, "role": "classmate" },
+        { "kind": "talk", "prompt": "Test 4: Why is learning English important for students? Give at least three reasons and examples.", "seconds": 180 },
+        { "kind": "talk", "prompt": "Test 5: Give a presentation: My Dream Job, My Favourite Country, My Best Friend, My School, My Future Goals or The Importance of Education.", "seconds": 300 }
+      ]
+    }
+  ]
+}

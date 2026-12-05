@@ -1,0 +1,9 @@
+node_modules/
+logs/*.jsonl
+.DS_Store
+.env
+public/avatars/*.glb
+tts/voices/*.bin
+config/settings.json
+data/
+.idea/

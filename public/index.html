@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0726" />
+  <title>Talk with Sunny – English Speaking Buddy</title>
+  <!-- Fredoka from Google Fonts, self-hosted (Fontsource) so it works offline and children's IPs aren't sent to Google -->
+  <link rel="preload" href="/vendor/fredoka/files/fredoka-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/vendor/fredoka/wght.css" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/vendor/three/build/three.module.js",
+        "three/addons/": "/vendor/three/examples/jsm/",
+        "talkinghead": "/vendor/talkinghead/talkinghead.mjs"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Animated neon background (decorative) -->
+  <div class="bg" aria-hidden="true">
+    <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+    <span class="stars"></span><span class="stars s2"></span>
+  </div>
+
+
+  <!-- ───────────── First-run setup: check the computer, choose Sunny's brain ───────────── -->
+  <main id="setup" class="screen" aria-labelledby="setup-title">
+    <section class="panel setup-card">
+      <header class="setup-head">
+        <h1 id="setup-title"><span class="neon-word">Set up</span> <span class="brand">Sunny</span></h1>
+        <ol class="setup-steps" aria-label="Setup steps">
+          <li data-step="1"><span>1</span>Your computer</li>
+          <li data-step="2"><span>2</span>Choose the brain</li>
+          <li data-step="3"><span>3</span>Get ready</li>
+        </ol>
+      </header>
+      <p id="setup-sim" class="setup-sim" hidden></p>
+
+      <!-- Step 1 -->
+      <div id="setup-step-1" class="setup-step">
+        <p id="setup-checking" class="setup-checking"><span class="spinner" aria-hidden="true"></span>Checking your computer…</p>
+        <div id="spec-grid" class="spec-grid" hidden></div>
+        <div id="setup-verdict" class="setup-verdict" hidden>
+          <span id="verdict-badge" class="verdict-badge"></span>
+          <p id="verdict-text"></p>
+        </div>
+        <div class="setup-actions">
+          <button id="setup-next-1" class="start-btn small" type="button" disabled>Choose the brain <span class="icon i-arrow-right"></span></button>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div id="setup-step-2" class="setup-step" hidden>
+        <div class="brain-options" role="radiogroup" aria-label="Sunny's brain">
+          <div class="brain-card" tabindex="0" data-provider="ollama">
+            <input type="radio" name="provider" value="ollama" />
+            <div class="brain-body">
+              <h3><span class="icon i-lock"></span>On this computer <em class="tag tag-free">Free · Private</em></h3>
+              <p>An AI model runs on this computer. Nothing the child says leaves the computer. One-time download.</p>
+              <div id="model-list" class="model-list"></div>
+            </div>
+          </div>
+
+          <div class="brain-card" tabindex="0" data-provider="openai">
+            <input type="radio" name="provider" value="openai" />
+            <div class="brain-body">
+              <h3><span class="icon i-sparkle"></span>Cloud AI with an API key <em class="tag">OpenRouter-compatible</em></h3>
+              <p>Best for small computers. Works with OpenRouter, OpenAI, Groq, or any OpenAI-compatible server.</p>
+              <div class="api-fields">
+                <div class="presets" role="group" aria-label="Presets">
+                  <button type="button" class="preset" data-url="https://openrouter.ai/api/v1">OpenRouter</button>
+                  <button type="button" class="preset" data-url="https://api.openai.com/v1">OpenAI</button>
+                  <button type="button" class="preset" data-url="https://api.groq.com/openai/v1">Groq</button>
+                  <button type="button" class="preset" data-url="http://127.0.0.1:1234/v1">LM Studio (local)</button>
+                </div>
+                <label class="field">Base URL<input id="api-url" type="url" placeholder="https://openrouter.ai/api/v1" autocomplete="off" /></label>
+                <label class="field">API key<input id="api-key" type="password" placeholder="sk-…" autocomplete="off" /></label>
+                <label class="field">Model<input id="api-model" type="text" placeholder="e.g. openai/gpt-4o-mini" autocomplete="off" /></label>
+                <p class="note"><span class="icon i-lock"></span>With a cloud API, what the child says is sent to that provider. The key is saved only on this computer.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="brain-card" tabindex="0" data-provider="cli">
+            <input type="radio" name="provider" value="cli" />
+            <div class="brain-body">
+              <h3><span class="icon i-chat"></span>AI assistant already on this computer</h3>
+              <p>Use an AI coding assistant you already have and are signed in to. Replies are slower.</p>
+              <div id="harness-list" class="harness-list"></div>
+              <label class="field">Custom command<input id="custom-cmd" type="text" placeholder="any command: prompt on stdin, reply on stdout" autocomplete="off" /></label>
+            </div>
+          </div>
+        </div>
+        <div class="setup-actions">
+          <button id="setup-back-2" class="ghost-btn" type="button"><span class="icon i-arrow-left"></span>Back</button>
+          <button id="setup-next-2" class="start-btn small" type="button">Next <span class="icon i-arrow-right"></span></button>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div id="setup-step-3" class="setup-step" hidden>
+        <div class="ready-box">
+          <p class="ready-kicker">Sunny's brain</p>
+          <h3 id="ready-title"></h3>
+          <p id="ready-desc"></p>
+          <div id="download-box" class="download-box" hidden>
+            <div class="bar"><div id="download-bar" class="bar-fill"></div></div>
+            <p id="download-text"></p>
+          </div>
+          <div id="test-box" class="test-box" hidden>
+            <span class="test-badge"><span id="test-icon" class="icon i-chat"></span></span>
+            <p id="test-text"></p>
+          </div>
+        </div>
+        <div class="setup-actions">
+          <button id="setup-back-3" class="ghost-btn" type="button"><span class="icon i-arrow-left"></span>Back</button>
+          <button id="setup-download" class="ghost-btn" type="button" hidden><span class="icon i-arrow-right"></span>Download</button>
+          <button id="setup-test" class="ghost-btn" type="button"><span class="icon i-mic"></span>Test Sunny</button>
+          <button id="setup-save" class="start-btn small" type="button" disabled>Save and start <span class="icon i-check"></span></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ───────────── Landing: age + 30-day plan ───────────── -->
+  <main id="landing" class="screen is-active" aria-labelledby="landing-title">
+    <section class="hero">
+      <div class="mascot-ring">
+        <div id="landing-face" class="landing-face" aria-hidden="true"></div>
+      </div>
+      <h1 id="landing-title"><span class="neon-word">Talk</span> with <span class="brand">Sunny</span></h1>
+      <p class="lead">Speak English in <b>30 days</b>! Just talk – Sunny listens, teaches and talks back.</p>
+      <ul class="hero-badges" aria-hidden="true">
+        <li><span class="icon i-mic"></span>Talk</li>
+        <li><span class="icon i-star"></span>Learn words</li>
+        <li><span class="icon i-trophy"></span>Win days</li>
+      </ul>
+      <p id="bridge-status" class="bridge-status" aria-live="polite">Checking Sunny's brain…</p>
+      <button id="change-brain" class="link-btn" type="button">Change AI brain</button>
+      <div id="account" class="account" hidden></div>
+    </section>
+
+    <section class="panel landing-panel">
+      <h2 class="step-title"><span class="step-num">1</span> How old are you?</h2>
+      <div id="age-grid" class="age-grid" role="radiogroup" aria-label="Choose your age"></div>
+      <p id="age-hint" class="age-hint" aria-live="polite">&nbsp;</p>
+
+      <section id="plan" class="plan" hidden aria-labelledby="plan-title">
+        <div class="plan-head">
+          <h2 class="step-title" id="plan-title"><span class="step-num s2">2</span> Your 30-day plan</h2>
+          <span id="plan-count" class="plan-count">0 of 30 days done</span>
+        </div>
+        <div class="bar" aria-hidden="true"><div id="plan-bar" class="bar-fill"></div></div>
+        <div id="plan-weeks" class="plan-weeks"></div>
+
+        <div class="start-row">
+          <div id="day-detail" class="day-detail" aria-live="polite">
+            <p class="day-kicker" id="day-kicker"></p>
+            <h3 id="day-title"></h3>
+            <p id="day-goal" class="day-goal"></p>
+            <div id="day-words" class="chips"></div>
+            <p id="day-challenge" class="day-challenge"></p>
+          </div>
+          <div class="start-col">
+            <button id="start-btn" class="start-btn" disabled>
+              <span class="icon i-mic"></span>
+              <span id="start-label">Start talking</span>
+            </button>
+            <p class="mic-note">Your browser will ask for the microphone – press <b>Allow</b>.</p>
+          </div>
+        </div>
+        <div id="landing-error" class="notice notice-error" role="alert" hidden></div>
+
+        <div class="reset-row">
+          <button id="reset-btn" class="trash-btn" type="button" title="Clear my progress">
+            <span class="icon i-trash"></span>Clear my progress
+          </button>
+
+          <!-- Two-step confirmation (no browser dialogs). Confirm buttons unlock after a short pause so a quick
+               double-tap can't delete everything. -->
+          <div id="reset-step1" class="reset-confirm" role="alertdialog" aria-labelledby="reset-step1-text" hidden>
+            <span class="icon i-trash reset-icon"></span>
+            <p id="reset-step1-text">Clear all progress on this device?</p>
+            <button id="reset-yes1" class="danger-btn" type="button">Yes, clear it</button>
+            <button id="reset-no1" class="ghost-btn small" type="button">Cancel</button>
+          </div>
+          <div id="reset-step2" class="reset-confirm final" role="alertdialog" aria-labelledby="reset-step2-text" hidden>
+            <span class="icon i-trash reset-icon"></span>
+            <p id="reset-step2-text">Are you really sure? <b id="reset-summary"></b> This cannot be undone.</p>
+            <button id="reset-no2" class="ghost-btn small" type="button">No, keep my progress</button>
+            <button id="reset-yes2" class="danger-btn" type="button">Delete forever</button>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <!-- ───────────── Lesson stage ───────────── -->
+  <main id="stage" class="screen" aria-label="Lesson with Sunny">
+    <div class="stage-left">
+      <header class="stage-header">
+        <button id="back-btn" class="ghost-btn" title="Back to my plan"><span class="icon i-arrow-left"></span>My plan</button>
+        <span id="level-chip" class="level-chip"></span>
+        <span id="phase-pill" class="phase-pill" data-phase="idle">Ready</span>
+      </header>
+
+      <section class="avatar-wrap">
+        <div id="mic-halo" class="mic-halo" aria-hidden="true"></div>
+        <div id="avatar3d" class="avatar3d" aria-hidden="true"></div>
+        <div id="face" class="face" aria-hidden="true" hidden></div>
+        <div id="avatar-loading" class="avatar-loading" hidden>Sunny is getting ready… <span id="avatar-pct"></span></div>
+
+        <!-- Timed speaking challenge: Sunny listens quietly while the child talks -->
+        <div id="talk-hud" class="talk-hud" hidden aria-live="polite">
+          <p class="talk-label"><span class="icon i-mic"></span>Speaking challenge</p>
+          <p id="talk-prompt" class="talk-prompt"></p>
+          <div class="talk-clock"><span id="talk-time">0:00</span><span class="talk-of">/ <span id="talk-target">1:00</span></span></div>
+          <div class="bar talk-bar-wrap" aria-hidden="true"><div id="talk-bar" class="bar-fill"></div></div>
+          <p id="talk-live" class="talk-live"></p>
+        </div>
+
+        <!-- Shown when the day is complete: no more questions, just move on -->
+        <div id="finish-card" class="finish-card" hidden role="dialog" aria-labelledby="finish-title">
+          <span class="finish-badge"><span class="icon i-trophy"></span></span>
+          <h2 id="finish-title" class="finish-title">Day complete!</h2>
+          <p id="finish-sub" class="finish-sub"></p>
+          <div class="finish-actions">
+            <button id="finish-next" class="start-btn" type="button"><span id="finish-next-label">Next day</span> <span class="icon i-arrow-right"></span></button>
+            <button id="finish-plan" class="ghost-btn" type="button"><span class="icon i-star"></span>My plan</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="captions" aria-live="polite">
+        <p id="ai-caption" class="ai-caption"></p>
+        <p id="child-caption" class="child-caption"></p>
+      </section>
+
+      <div id="challenge-chip" class="challenge-chip" hidden aria-live="polite"></div>
+
+      <div id="repeat-card" class="repeat-card" hidden aria-live="assertive">
+        <span class="repeat-badge"><span id="repeat-icon" class="icon i-repeat"></span></span>
+        <div class="repeat-body">
+          <p id="repeat-label" class="repeat-label">Your turn! Say it:</p>
+          <p id="repeat-text" class="repeat-text"></p>
+        </div>
+        <span id="repeat-tries" class="repeat-tries" aria-label="Tries"></span>
+      </div>
+
+      <div id="stage-notice" class="notice" role="status" hidden></div>
+
+    </div>
+
+    <aside class="panel lesson-panel" aria-label="Today's lesson">
+      <p class="day-kicker" id="lesson-kicker"></p>
+      <h2 id="lesson-title"></h2>
+      <p id="lesson-goal" class="day-goal"></p>
+
+      <div id="lesson-done" class="lesson-done" hidden>
+        <p class="done-title"><span class="icon i-trophy"></span>Day complete!</p>
+        <button id="next-day-btn" class="start-btn small" type="button">Next day <span class="icon i-arrow-right"></span></button>
+      </div>
+
+      <h3 class="panel-h"><span class="title"><span class="icon i-mic"></span>Speaking challenges</span> <span id="challenge-count" class="count"></span></h3>
+      <ul id="lesson-challenges" class="challenges"></ul>
+
+      <h3 class="panel-h"><span class="title"><span class="icon i-star"></span>Words to say</span> <span id="lesson-count" class="count"></span></h3>
+      <div id="lesson-words" class="chips"></div>
+      <div class="bar small" aria-hidden="true"><div id="lesson-bar" class="bar-fill"></div></div>
+
+      <h3 class="panel-h"><span class="title"><span class="icon i-chat"></span>How to say it</span></h3>
+      <ul id="lesson-patterns" class="patterns"></ul>
+
+      <div id="lesson-grammar" class="grammar" hidden>
+        <h3 class="panel-h"><span class="title"><span class="icon i-bulb"></span><span id="grammar-title">Grammar</span></span></h3>
+        <p id="grammar-text"></p>
+        <ul id="grammar-examples" class="examples"></ul>
+      </div>
+
+      <div id="lesson-phrase" class="phrase" hidden>
+        <h3 class="panel-h"><span class="title"><span class="icon i-sparkle"></span>Phrase of the day</span></h3>
+        <p id="phrase-text"></p>
+      </div>
+
+      <details id="lesson-examples" class="more" hidden>
+        <summary>Word examples</summary>
+        <ul id="examples-list" class="examples"></ul>
+      </details>
+      <details id="lesson-convo" class="more" hidden>
+        <summary>Practice conversation</summary>
+        <ul id="convo-list" class="convo"></ul>
+      </details>
+    </aside>
+
+    <div id="confetti" class="confetti" aria-hidden="true"></div>
+  </main>
+
+  <script src="/js/clientlog.js"></script>
+  <script src="/js/progress.js"></script>
+  <script src="/js/face.js"></script>
+  <script type="module" src="/js/avatar3d.mjs"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/setup.js"></script>
+</body>
+</html>

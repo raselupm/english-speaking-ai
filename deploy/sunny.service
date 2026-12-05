@@ -1,0 +1,22 @@
+[Unit]
+Description=Sunny – English speaking tutor
+After=network-online.target ollama.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=sunny
+Group=sunny
+WorkingDirectory=/opt/sunny
+EnvironmentFile=/etc/sunny.env
+ExecStart=/usr/bin/node --disable-warning=ExperimentalWarning server/index.js
+Restart=always
+RestartSec=3
+# Hardening
+NoNewPrivileges=true
+ProtectSystem=full
+PrivateTmp=true
+ReadWritePaths=/var/lib/sunny /var/log/sunny /opt/sunny/node_modules/@huggingface/transformers/.cache
+
+[Install]
+WantedBy=multi-user.target

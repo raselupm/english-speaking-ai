@@ -1,0 +1,18 @@
+# /etc/caddy/Caddyfile – automatic HTTPS (Let's Encrypt) in front of Sunny.
+# Replace the domain; point its DNS A record at the VPS first.
+sunny.example.com {
+	encode gzip
+	reverse_proxy 127.0.0.1:3000 {
+		# Lessons can take a few seconds (AI + voice); keep connections open long enough.
+		transport http {
+			read_timeout 120s
+		}
+	}
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		# The app needs the microphone on its own origin only.
+		Permissions-Policy "microphone=(self), camera=()"
+	}
+}

@@ -1,0 +1,29 @@
+{
+  "name": "english-speaking-ai",
+  "version": "0.12.0",
+  "description": "Sunny – a talking, listening English speaking buddy for kids aged 4–16, powered by the local Claude Code CLI.",
+  "private": true,
+  "main": "server/index.js",
+  "engines": {
+    "node": ">=22.5"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server/index.js",
+    "dev": "node --disable-warning=ExperimentalWarning --watch server/index.js",
+    "test": "node --disable-warning=ExperimentalWarning --test \"test/**/*.test.js\"",
+    "logs": "tail -f logs/*.jsonl",
+    "herd:setup": "herd proxy english-speaking-ai http://127.0.0.1:3000 --secure",
+    "herd:remove": "herd unproxy english-speaking-ai",
+    "setup": "npm install && bash scripts/fetch-assets.sh && bash scripts/setup-llm.sh",
+    "assets": "bash scripts/fetch-assets.sh",
+    "setup:llm": "bash scripts/setup-llm.sh",
+    "start:claude": "LLM_BACKEND=claude node server/index.js"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@fontsource-variable/fredoka": "^5.3.0",
+    "@met4citizen/headtts": "^1.4.0",
+    "@met4citizen/talkinghead": "^1.8.2",
+    "three": "^0.187.0"
+  }
+}
