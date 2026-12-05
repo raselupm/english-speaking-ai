@@ -1,0 +1,39 @@
+# Auto-deploy the Bangla explainer website (site/) to Cloudflare on every push to main that changes it.
+# Live: https://english-speaking-ai.rasel.me
+#
+# One-time setup (GitHub → repo → Settings → Secrets and variables → Actions → New repository secret):
+#   CLOUDFLARE_API_TOKEN   – Cloudflare dashboard → My Profile → API Tokens → Create Token → template "Edit Cloudflare Workers"
+#   CLOUDFLARE_ACCOUNT_ID  – Cloudflare dashboard → Workers & Pages → Account ID (right side)
+#
+# Only the site/ folder is deployed (its own wrangler.jsonc). The app is never uploaded here – it runs on the VPS.
+name: Deploy website to Cloudflare
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - ".github/workflows/deploy-site.yml"
+  workflow_dispatch: # "Run workflow" button for a manual redeploy
+
+concurrency:
+  group: deploy-site
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy site/ with Wrangler
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: "4"
+          workingDirectory: site
+          command: deploy

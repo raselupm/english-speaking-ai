@@ -16,7 +16,7 @@
   --glow-lime: 0 0 8px rgba(157, 255, 58, .85), 0 0 24px rgba(157, 255, 58, .4);
   --glow-yellow: 0 0 8px rgba(255, 226, 63, .85), 0 0 24px rgba(255, 226, 63, .4);
   --radius: 24px;
-  font-family: "Hind Siliguri", "Noto Sans Bengali", system-ui, sans-serif;
+  font-family: "Noto Serif Bengali", "Noto Serif", Georgia, serif;
   color: var(--ink);
   color-scheme: dark;
 }
@@ -25,11 +25,11 @@ html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--bg0); line-height: 1.75; font-size: 17px; overflow-x: hidden; }
 img { max-width: 100%; height: auto; display: block; } /* height:auto keeps screenshots in their real 1512×740 ratio */
 a { color: var(--cyan); }
-h1, h2, h3 { font-family: "Baloo Da 2", "Hind Siliguri", system-ui, sans-serif; line-height: 1.25; margin: 0 0 .5em; }
+h1, h2, h3 { font-family: "Noto Serif Bengali", "Noto Serif", Georgia, serif; font-weight: 800; line-height: 1.25; margin: 0 0 .5em; }
 h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); }
 h3 { font-size: 1.3rem; }
 code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-.en { font-family: "Baloo Da 2", system-ui, sans-serif; }
+.en { font-family: "Noto Serif Bengali", Georgia, serif; }
 
 /* Background */
 .bg { position: fixed; inset: 0; z-index: -1; overflow: hidden;
@@ -51,7 +51,7 @@ section { padding: 84px 0; }
 /* Nav */
 .nav { position: sticky; top: 0; z-index: 10; background: rgba(11,7,38,.72); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
 .nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; }
-.logo { font-family: "Baloo Da 2", sans-serif; font-weight: 800; font-size: 1.6rem; text-decoration: none; color: #fff; }
+.logo { font-family: "Noto Serif Bengali", Georgia, serif; font-weight: 800; font-size: 1.6rem; text-decoration: none; color: #fff; }
 .logo span { color: var(--pink); text-shadow: var(--glow-pink); }
 .nav-links { display: flex; gap: 18px; flex-wrap: wrap; }
 .nav-links a { color: var(--ink-soft); text-decoration: none; font-weight: 600; }
@@ -81,7 +81,7 @@ section { padding: 84px 0; }
 /* Problem / why */
 .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 28px; }
 .why-card { padding: 22px; }
-.why-card .num { font-family: "Baloo Da 2"; font-size: 2.4rem; font-weight: 800; color: var(--yellow); text-shadow: var(--glow-yellow); line-height: 1; }
+.why-card .num { font-family: "Noto Serif Bengali", Georgia, serif; font-size: 2.4rem; font-weight: 800; color: var(--yellow); text-shadow: var(--glow-yellow); line-height: 1; }
 @media (max-width: 860px) { .why-grid { grid-template-columns: 1fr; } }
 
 /* Features */
@@ -101,7 +101,7 @@ section { padding: 84px 0; }
 .flow { display: grid; gap: 14px; margin-top: 28px; counter-reset: step; }
 .flow li { list-style: none; display: grid; grid-template-columns: 56px 1fr; gap: 16px; align-items: start; padding: 18px 20px; }
 .flow li::before { counter-increment: step; content: counter(step, bengali); width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center;
-  font-family: "Baloo Da 2"; font-weight: 800; font-size: 1.4rem; color: var(--bg0); background: var(--cyan); box-shadow: var(--glow-cyan); }
+  font-family: "Noto Serif Bengali", Georgia, serif; font-weight: 800; font-size: 1.4rem; color: var(--bg0); background: var(--cyan); box-shadow: var(--glow-cyan); }
 .flow li:nth-child(even)::before { background: var(--pink); box-shadow: var(--glow-pink); color: #fff; }
 .flow h3 { margin: 0 0 4px; }
 .flow p { margin: 0; color: var(--ink-soft); }
@@ -157,3 +157,9 @@ details p { margin: 10px 0 0; color: var(--ink-soft); }
 footer { padding: 30px 0 50px; color: var(--ink-dim); text-align: center; font-size: .95rem; }
 
 @media (prefers-reduced-motion: reduce) { .blob { animation: none; } html { scroll-behavior: auto; } }
+
+/* Install: not released yet */
+.soon { margin-top: 22px; padding: 26px 28px; text-align: center; border: 2px dashed rgba(255,226,63,.6); }
+.soon .lead { margin: 12px auto 0; }
+.soon-badge { display: inline-block; padding: 8px 20px; border-radius: 999px; font-family: "Noto Serif Bengali", Georgia, serif; font-weight: 800; font-size: 1.2rem;
+  color: var(--bg0); background: var(--yellow); box-shadow: var(--glow-yellow); }

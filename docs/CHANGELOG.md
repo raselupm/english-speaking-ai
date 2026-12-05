@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.13.2 – 2026-12-06
+- Website: custom domain **https://english-speaking-ai.rasel.me**; install section → "শীঘ্রই আসছে" (not released yet, no
+  install commands shown); SEO + Open Graph/Twitter cards (1200×630 share image), JSON-LD, robots.txt, sitemap.xml, favicon,
+  noindex 404; font switched to **Noto Serif Bengali** (Google Fonts).
+- **Auto-deploy**: GitHub Actions `.github/workflows/deploy-site.yml` deploys `site/` to Cloudflare on push to `main`
+  (secrets `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`).
+
 ## 0.13.1 – 2026-12-05
 - **Website live**: https://sunny-english.raselahmed7.workers.dev (Cloudflare Workers static assets; `site/wrangler.jsonc`,
   Bangla 404 page). Note: `wrangler pages project create` now delegates to Workers and, run from the repo root, generated a
