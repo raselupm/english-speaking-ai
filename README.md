@@ -1,38 +1,39 @@
-# Sunny – English Speaking Buddy (ages 4–16)
+# Sophia – English Speaking Buddy (ages 4–16)
 
-A voice-first English speaking tutor for children. **Sunny** – a realistic 3D avatar with a natural neural voice and
+A voice-first English speaking tutor for children. **Sophia** – a realistic 3D avatar with a natural neural voice and
 lip-sync – follows a **30-day plan**: the child picks their age, chooses today's lesson, allows the microphone and
-simply talks. Sunny teaches the day's words and "how to say it" sentence patterns, listens, corrects gently, shows
+simply talks. Sophia teaches the day's words and "how to say it" sentence patterns, listens, corrects gently, shows
 karaoke captions, and marks the day **done** once the child has really *said* enough of the new words.
 
 - **Live app:** https://english-speaking-ai.porashona.bd (Google sign-in)
-- **About the project (Bangla):** https://english-speaking-ai.rasel.me
+- **About the project (Bangla):** https://english-speaking-ai-app.porashona.bd
 
 The AI brain is an **open model running on your own machine** (gemma3:4b via [Ollama](https://ollama.com)) – no cloud AI,
 no API key, no subscription. Voice (Kokoro) and avatar run locally too. A cloud API or an assistant CLI can be chosen instead.
 
 ## Features
 - **30-day curriculum, 4 age tracks** – little (4–6), early (7–9), middle (10–13, the owner's Year 8 workbook), teen (14–16).
-- **Voice only** – no typing for the child. Listening is always on; Sunny's "Your turn! Say:" card shows what to say.
+- **Voice only** – no typing for the child. Listening is always on; Sophia's "Your turn! Say:" card shows what to say.
 - **Speaking challenges** every day – timed talks, question rounds and role-plays, checked by the server.
-- **Repeat-after-correction** – when Sunny fixes a grammar mistake the child must say the corrected sentence before moving on
+- **Repeat-after-correction** – when Sophia fixes a grammar mistake the child must say the corrected sentence before moving on
   (matched in code, not by the model).
 - **Fair completion** – a day completes only when enough target words were *spoken* and enough turns taken; the model can
   never mark a day done on its own.
-- **3D avatar + neural voice** with word-level lip-sync and captions; falls back to a 2D face and the browser voice.
+- **3D avatar + neural voice** with word-level lip-sync and captions; Sophia looks like a 9-year-old girl (`?kid=off`
+  for the original adult model). Falls back to a 2D face and the browser voice.
 - **Progress on the device** (home mode) or **per Google account** in SQLite (server mode).
 - **Kid-safe by design** – no personal-data questions, no tools for the model, logs never leave the machine.
 
 ## How a lesson works
 1. Pick an age → see the 30-day plan → pick an unlocked day (days unlock in order; finished days can be practised again).
-2. Press **Start** and allow the microphone. Sunny greets the child and introduces the day's words and patterns.
+2. Press **Start** and allow the microphone. Sophia greets the child and introduces the day's words and patterns.
 3. The child talks. Each turn the browser sends what was heard; the server counts target words, checks challenges and
    pending repeats, asks the brain for a reply, and streams it back sentence by sentence as speech.
-4. When the day is complete Sunny celebrates, stops asking questions and shows **Go to Day N**.
+4. When the day is complete Sophia celebrates, stops asking questions and shows **Go to Day N**.
 
 ## Run it at home
 Requirements: **Node 22.5+**, ~6 GB free disk, and **Chrome or Edge** (Brave, Firefox and Safari block or lack the
-browser speech recognition Sunny listens with).
+browser speech recognition Sophia listens with).
 
 ```bash
 npm run setup     # first time: packages, 3D avatar + voices, Ollama + gemma3:4b (~3.3 GB). Nothing large is in git.
@@ -47,7 +48,7 @@ Gemini). It downloads, runs one real test reply, and only then saves. Reopen it 
 Microphones need HTTPS or localhost. On the dev PC the app is served at https://english-speaking-ai.test through
 [Laravel Herd](https://herd.laravel.com) (`npm run herd:setup`, one time).
 
-Debug switches: `?avatar=2d`, `?voice=browser`, `?captions=neon|rainbow|bubble|bounce|zoom|wave`,
+Debug switches: `?avatar=2d`, `?kid=off`, `?voice=browser`, `?captions=neon|rainbow|bubble|bounce|zoom|wave`,
 `?preview=1` (all days open, nothing saved), `?debug=1` (`window.sunnySay('text')` simulates the child speaking).
 
 ## Run it on a server

@@ -12,7 +12,7 @@ const T = 'Yesterday I went to the park.';
 test('exact and near-exact repeats pass', () => {
   assert.strictEqual(matchRepeat('yesterday I went to the park', T, 'early').match, true);
   assert.strictEqual(matchRepeat('Yesterday, I went to the park!', T, 'teen').match, true);
-  assert.strictEqual(matchRepeat('okay yesterday I went to the park Sunny', T, 'teen').match, true, 'extra words are fine');
+  assert.strictEqual(matchRepeat('okay yesterday I went to the park Sophia', T, 'teen').match, true, 'extra words are fine');
 });
 
 test('repeating the mistake fails', () => {
@@ -55,7 +55,7 @@ test('prompt: pending repeat blocks moving on; done repeat allows it', () => {
   assert.match(buildSystemPrompt(p, 9), /\[\[REPEAT: <the corrected sentence>\]\]/);
 });
 
-test('detectSayPhrase finds what Sunny asked the child to say (fallback for a missing [[SAY]] marker)', () => {
+test('detectSayPhrase finds what Sophia asked the child to say (fallback for a missing [[SAY]] marker)', () => {
   const { detectSayPhrase, sanitizeSay } = require('../server/repeat');
   assert.strictEqual(detectSayPhrase('Great! Say it with me: Nice to meet you! Can you say it?'), 'Nice to meet you!');
   assert.strictEqual(detectSayPhrase('A new word: friend. Say it with me: friend. Who is your friend?'), 'friend');

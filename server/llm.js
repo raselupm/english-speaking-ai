@@ -237,7 +237,7 @@ async function askOpenAI({ systemPrompt, history, text, requestId }, cfg) {
   if (!baseUrl || !model) throw Object.assign(new Error('API base URL and model are required'), { code: 'CONFIG' });
   const headers = { 'Content-Type': 'application/json' };
   if (apiKey) headers.Authorization = `Bearer ${apiKey}`;
-  if (/openrouter\.ai/.test(baseUrl)) headers['X-Title'] = 'Sunny English Speaking Tutor'; // app name only, no user data
+  if (/openrouter\.ai/.test(baseUrl)) headers['X-Title'] = 'Sophia English Speaking Tutor'; // app name only, no user data
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
   const started = Date.now();
@@ -281,7 +281,7 @@ function cliPrompt(systemPrompt, history, text) {
   return [
     systemPrompt,
     '',
-    'IMPORTANT: Only write Sunny\'s next spoken reply as plain text. Do not run commands, read or edit files, or use tools.',
+    'IMPORTANT: Only write Sophia\'s next spoken reply as plain text. Do not run commands, read or edit files, or use tools.',
     '',
     bridge.formatTranscript(history, text),
   ].join('\n');
@@ -372,7 +372,7 @@ async function askCustom({ systemPrompt, history, text, requestId }, cfg) {
 
 // ───────────────────────── Public API ─────────────────────────
 
-/** Ask the tutor brain for Sunny's next reply (cfg defaults to the saved settings). */
+/** Ask the tutor brain for Sophia's next reply (cfg defaults to the saved settings). */
 function ask(args, cfg = current()) {
   switch (cfg.provider) {
     case 'openai':
@@ -398,7 +398,7 @@ async function testProvider(cfg) {
   }
   const started = Date.now();
   const r = await ask({
-    systemPrompt: 'You are "Sunny", a friendly English tutor for children. Reply in one short, cheerful sentence.',
+    systemPrompt: 'You are "Sophia", a friendly English tutor for children. Reply in one short, cheerful sentence.',
     history: [],
     text: 'Hello! Please say hello to me.',
     requestId: 'setup-test',

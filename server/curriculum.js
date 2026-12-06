@@ -17,8 +17,8 @@
  * Every day has:
  *   title      – shown to the child
  *   goal       – what the child should be able to SAY by the end
- *   words      – target vocabulary (Sunny teaches these; the server detects when the child says them)
- *   patterns   – "how to say it" sentence frames Sunny models and the child repeats/uses
+ *   words      – target vocabulary (Sophia teaches these; the server detects when the child says them)
+ *   patterns   – "how to say it" sentence frames Sophia models and the child repeats/uses
  *
  * Weeks: 1 All about me · 2 My daily life · 3 Out and about · 4 Express yourself · 29–30 Fluency finale.
  * Review days (7, 14, 21, 29, 30) pull words from earlier days automatically (see buildTrack).
@@ -184,9 +184,9 @@ const LESSONS = {
 };
 
 const REVIEWS = {
-  7: { title: 'Review: All about me', goal: 'Tell Sunny three things about yourself.', from: [1, 6], patterns: ['My name is ___. I am ___. I like ___.'] },
+  7: { title: 'Review: All about me', goal: 'Tell Sophia three things about yourself.', from: [1, 6], patterns: ['My name is ___. I am ___. I like ___.'] },
   14: { title: 'Review: My day', goal: 'Describe a whole day, from morning to night.', from: [8, 13], patterns: ['In the morning I ___. After school I ___.'] },
-  21: { title: 'Review: A fun day out', goal: 'Tell Sunny about a fun day using past words.', from: [15, 20], patterns: ['Yesterday I went to ___. I saw ___.'] },
+  21: { title: 'Review: A fun day out', goal: 'Tell Sophia about a fun day using past words.', from: [15, 20], patterns: ['Yesterday I went to ___. I saw ___.'] },
   29: { title: 'Fluency practice', goal: 'Have a long chat using words from all four weeks.', from: [22, 28], patterns: ['I think ___ because ___.', 'What about you?'] },
   30: { title: 'Big show: talk about you!', goal: 'Talk about yourself for two minutes without stopping.', from: [1, 28], patterns: ['Let me tell you about me. ___'] },
 };
@@ -363,7 +363,7 @@ function wordsNeeded(bandId, lesson) {
   return Math.max(1, Math.ceil(words.length * COMPLETION[bandId].wordsRatio));
 }
 
-/** Does this utterance look like a question? (for "ask Sunny N questions" challenges) */
+/** Does this utterance look like a question? (for "ask Sophia N questions" challenges) */
 function isQuestion(text) {
   const t = String(text || '').trim().toLowerCase();
   if (!t) return false;

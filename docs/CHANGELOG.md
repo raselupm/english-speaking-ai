@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.15.0 – 2026-12-06
+- **Renamed: Sunny → Sophia** in everything a child or parent sees or hears (UI, spoken lines, tutor prompt, curriculum
+  prompts, login page, website – Bangla "সোফিয়া", docs). Internal names stay (`SunnyProgress`, `window.sunnySay`,
+  localStorage `sunny.progress.v1`, the `sunny` service/user/paths) so saved progress and the deployment keep working.
+- **Sophia is a 9-year-old girl** (`public/js/kid.mjs`): the adult avatar is reshaped at load (~40–70 ms) – bigger
+  cranium and forehead, wider-open eyes (eyeballs untouched so eye movement still works), smaller nose and jaw, fuller
+  cheeks, shorter neck, smaller upper body and shoulders. No new asset; lip-sync and gestures unchanged.
+  `?kid=off` shows the original adult. Logged: `kid_avatar` / `kid_avatar_failed`.
+- (A procedural hijab + abaya was tried and dropped at the owner's request.)
+- Landing site moved to **https://english-speaking-ai-app.porashona.bd** (canonical, Open Graph, sitemap, robots, docs).
+
 ## 0.14.0 – 2026-12-06 – first public release
 - GitHub repo is public: https://github.com/raselupm/english-speaking-ai
 - Website: "coming soon" removed – "Start online" buttons link to the live app (https://english-speaking-ai.porashona.bd),

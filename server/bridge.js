@@ -96,22 +96,22 @@ const DONE_RE_G = /\[\[\s*LESSON[_ ]?COMPLETE\s*\]\]/gi;
 // [[REPEAT: corrected sentence]] – the sentence the child must say back (see server/repeat.js)
 const REPEAT_RE = /\[\[\s*REPEAT\s*:\s*([^\]]+?)\s*\]\]/i;
 const REPEAT_RE_G = /\[\[\s*REPEAT\s*:\s*[^\]]*\]\]/gi;
-// [[SAY: words]] – words Sunny asked the child to say; shown on screen until the child answers (no check)
+// [[SAY: words]] – words Sophia asked the child to say; shown on screen until the child answers (no check)
 const SAY_RE = /\[\[\s*SAY\s*:\s*([^\]]+?)\s*\]\]/i;
 const SAY_RE_G = /\[\[\s*SAY\s*:\s*[^\]]*\]\]/gi;
-// [[CHALLENGE]] – Sunny has introduced the next speaking challenge; the app starts it (timer / question or role-play counter)
+// [[CHALLENGE]] – Sophia has introduced the next speaking challenge; the app starts it (timer / question or role-play counter)
 const CHALLENGE_RE = /\[\[\s*CHALLENGE\s*\]\]/i;
 const CHALLENGE_RE_G = /\[\[\s*CHALLENGE\s*\]\]/gi;
 
 /** Turn chat history into a single prompt for `claude -p`. */
 function formatTranscript(history, latestText) {
-  const lines = ['Conversation so far (Child = learner, Sunny = you):'];
+  const lines = ['Conversation so far (Child = learner, Sophia = you):'];
   for (const turn of history.slice(-12)) {
-    const who = turn.role === 'assistant' ? 'Sunny' : 'Child';
+    const who = turn.role === 'assistant' ? 'Sophia' : 'Child';
     lines.push(`${who}: ${String(turn.text || '').slice(0, 600)}`);
   }
   lines.push(`Child: ${latestText}`);
-  lines.push('', 'Write only Sunny\'s next spoken reply.');
+  lines.push('', 'Write only Sophia\'s next spoken reply.');
   return lines.join('\n');
 }
 

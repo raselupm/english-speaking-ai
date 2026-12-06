@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://english-speaking-ai.rasel.me/sitemap.xml
+Sitemap: https://english-speaking-ai-app.porashona.bd/sitemap.xml

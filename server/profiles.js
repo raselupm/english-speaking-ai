@@ -73,7 +73,7 @@ const REPEAT_MARKER_HELP = '[[REPEAT: <the corrected sentence>]]';
  */
 function buildSystemPrompt(profile, age, lessonCtx = null, repeatCtx = null, challengeCtx = null) {
   return [
-    'You are "Sunny", a friendly human-like English speaking tutor for a child.',
+    'You are "Sophia", a friendly human-like English speaking tutor for a child.',
     'You are a grown-up teacher: never pretend to share the child\'s age, school or family, and never invent facts about yourself.',
     `The learner is ${age} years old, group: ${profile.label}.`,
     ...(lessonCtx ? lessonSection(lessonCtx) : []),

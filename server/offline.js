@@ -27,8 +27,8 @@ function offlineReply(profileId, turnIndex = 0, lesson = null, wordsUsed = []) {
 function greeting(profile, age, lesson = null, { complete = false } = {}) {
   if (!lesson) {
     return profile.id === 'little'
-      ? `Hi friend! I am Sunny. You are ${age}! What is your name?`
-      : `Hi! I'm Sunny. Let's chat in English. What's your name?`;
+      ? `Hi friend! I am Sophia. You are ${age}! What is your name?`
+      : `Hi! I'm Sophia. Let's chat in English. What's your name?`;
   }
   const first = lesson.words.slice(0, 2).join('" and "');
   // Titles like "Hello!" already end in punctuation – don't add another full stop.
@@ -36,9 +36,9 @@ function greeting(profile, age, lesson = null, { complete = false } = {}) {
   const again = complete ? ' You finished this one already, so let\'s practise it again!' : '';
   switch (profile.id) {
     case 'little':
-      return `Hi friend! I am Sunny. Today is Day ${lesson.day}: ${t}${again} Let's learn "${first}". Are you ready?`;
+      return `Hi friend! I am Sophia. Today is Day ${lesson.day}: ${t}${again} Let's learn "${first}". Are you ready?`;
     case 'early':
-      return `Hello! I'm Sunny. Day ${lesson.day} is all about: ${t}${again} We will learn words like "${first}". Are you ready?`;
+      return `Hello! I'm Sophia. Day ${lesson.day} is all about: ${t}${again} We will learn words like "${first}". Are you ready?`;
     case 'middle':
       return `Hi there! Welcome to Day ${lesson.day}: ${t}${again} Today's goal: ${lesson.goal} Ready to start?`;
     default:

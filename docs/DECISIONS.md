@@ -108,3 +108,16 @@ On the VPS the owner wants the AI brain permanent – not even an admin account 
 stolen admin session must not be able to swap the model or point it at another API). `SETUP_LOCKED=1` blocks every
 `/api/setup/*` route before the admin check and hides the setup UI; the brain comes from env (`LLM_BACKEND`, `LLM_MODEL`).
 Changing it needs root on the server (edit `/etc/sunny.env`, restart).
+
+## Sunny → Sophia: rename what people see, keep internal names (2026-12-06)
+The owner renamed the tutor to Sophia. Every visible/spoken "Sunny" changed, but code identifiers (`SunnyProgress`,
+`SunnyFace`, `window.sunnySay`), the localStorage key `sunny.progress.v1`, log event names and the server's `sunny`
+user/service/paths did not: renaming the storage key would wipe every child's saved progress, and the deploy paths gain
+nothing from a rename.
+
+## Kid avatar by reshaping the adult model (2026-12-06)
+No free child model exists with the Mixamo rig + ARKit/Oculus viseme blend shapes TalkingHead needs, and making one
+(MakeHuman via Blender) was more work than the owner wanted. `public/js/kid.mjs` warps the head meshes in bind pose and
+scales Spine/Neck/Head bones at load. The eyeball mesh is never moved – the eye bones rotate around it – so "bigger eyes"
+means opening the lids wider. Uniform bone scales avoid shear; legs are untouched because poses set an absolute hips
+height. A procedural hijab/abaya was tried first and dropped (owner: did not look good).

@@ -1,5 +1,5 @@
 [Unit]
-Description=Sunny – English speaking tutor
+Description=Sophia – English speaking tutor
 After=network-online.target ollama.service
 Wants=network-online.target
 

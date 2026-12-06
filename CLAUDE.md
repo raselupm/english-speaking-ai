@@ -1,11 +1,11 @@
-# CLAUDE.md – Sunny, the English speaking buddy
+# CLAUDE.md – Sophia, the English speaking buddy (renamed from Sunny; internal identifiers still say sunny)
 
 Guidance for Claude (and humans) working on this repo. Read this first, then `docs/`.
 
 ## What this is
 A voice-first English speaking tutor for children aged **4–16** that follows a **30-day curriculum**.
 The child picks their age, sees their 30-day plan, picks a day, allows the microphone and talks.
-"Sunny" – a **realistic 3D avatar** with a **natural neural voice** and exact lip-sync – teaches that day's
+"Sophia" – a **realistic 3D avatar** with a **natural neural voice** and exact lip-sync – teaches that day's
 vocabulary and "how to say it" sentence patterns, shows word-by-word captions, and marks the day done
 when the child has said enough target words. Progress is saved **only on the child's device** (localStorage);
 "Start over" wipes it. No external DB, no accounts.
@@ -27,7 +27,7 @@ Requires Node ≥ 20, `claude` on PATH and signed in, and **Chrome or Edge** (Br
 Web Speech recognition → typing only). HTTPS matters: microphones only work on https or localhost.
 `PhpstormProjects/` is Herd-parked, so without the proxy Herd would serve this dir as a PHP site.
 
-URL switches for debugging: `?avatar=2d` (SVG face), `?voice=browser` (robotic browser voice),
+URL switches for debugging: `?avatar=2d` (SVG face), `?kid=off` (adult avatar), `?voice=browser` (robotic browser voice),
 `?kokoro=af_bella` (other Kokoro voice in `tts/voices/`), `?captions=neon|rainbow|bubble|bounce|zoom|wave`,
 `?preview=1` (all days open, nothing saved), `?debug=1` (`window.sunnySay(text[, seconds])` – during a timed talk it ends the talk).
 
@@ -48,6 +48,7 @@ Env vars: `PORT` (3000), `HOST` (127.0.0.1), `CLAUDE_BIN`, `CLAUDE_MODEL`, `CLAU
 | `server/logger.js` | JSONL logger → `logs/` |
 | `public/js/app.js` | Main flow: age → plan → lesson → listen → chat → speak; progress updates |
 | `public/js/avatar3d.mjs` | TalkingHead wrapper (3D avatar, Kokoro playback, lip-sync, celebrate) |
+| `public/js/kid.mjs` | Reshapes the adult 3D avatar into a 9-year-old at load (face warp + bone scales) |
 | `public/js/progress.js` | On-device progress store (localStorage `sunny.progress.v1`) |
 | `public/icons/*.svg` | UI icons (see docs/ICONS.md) |
 | `public/js/face.js` | 2D SVG fallback face (also the landing mascot) |
@@ -56,7 +57,7 @@ Env vars: `PORT` (3000), `HOST` (127.0.0.1), `CLAUDE_BIN`, `CLAUDE_MODEL`, `CLAU
 
 ## Curriculum rules (server/curriculum.js, curriculum/*.json – full format in docs/CURRICULUM.md)
 - **Speaking challenges** (`talk` timed / `questions` / `roleplay`) are part of every day and are checked by the server;
-  Sunny starts one with `[[CHALLENGE]]` only when the server says it's due. All challenges done (+ words) completes the day.
+  Sophia starts one with `[[CHALLENGE]]` only when the server says it's due. All challenges done (+ words) completes the day.
 - `curriculum/middle.json` = owner's Year 8 workbook (ages 10–13). Other bands use the built-in data until a JSON exists.
 - 4 tracks (little 4–6, early 7–9, middle 10–13, teen 14–16) × 30 days. Same weekly themes, age-appropriate words/patterns.
   Weeks: 1 All about me · 2 Daily life · 3 Out and about · 4 Express yourself · days 29–30 Fluency finale.
@@ -65,7 +66,7 @@ Env vars: `PORT` (3000), `HOST` (127.0.0.1), `CLAUDE_BIN`, `CLAUDE_MODEL`, `CLAU
   (ratios/turns per band in `COMPLETION`). Claude's `[[LESSON_COMPLETE]]` can only finish early once turns are met and
   half the words were said – the model can never mark a day done alone.
 - Word matching is lenient (case, plurals/-ed/-ing, ’ vs ', hyphen vs space) but whole-word (no "cat" in "cathedral").
-- **When a day completes, Sunny asks no more questions.** The server builds the reply itself (completion line +
+- **When a day completes, Sophia asks no more questions.** The server builds the reply itself (completion line +
   "Next up is Day N… press Next day") – if completion is known from words+turns it doesn't call Claude at all; if Claude's
   `[[LESSON_COMPLETE]]` finished it, Claude's reply is replaced. The browser stops listening, sets phase `done` and shows the
   "Go to Day N" card over the avatar. Anything the child says/types afterwards (`dayFinished: true`) gets a fixed nudge
@@ -74,19 +75,19 @@ Env vars: `PORT` (3000), `HOST` (127.0.0.1), `CLAUDE_BIN`, `CLAUDE_MODEL`, `CLAU
 - The browser owns progress and sends `{ day, wordsUsed, turns, complete }` each turn; the server is stateless.
 
 ## Repeat-after-correction gate (server/repeat.js)
-- When Sunny corrects a grammar mistake she must end her reply with `[[REPEAT: <corrected sentence>]]` (prompt rule in
+- When Sophia corrects a grammar mistake she must end her reply with `[[REPEAT: <corrected sentence>]]` (prompt rule in
   profiles.js). bridge.js extracts it (before cleaning); the browser shows it in the **"Your turn! Say it"** card.
 - Next turn the server checks **in code** whether the child said it: words normalised, contractions expanded,
   score = LCS(target words, said words) / target length ≥ `REPEAT_THRESHOLD[band]` (little .6, early .7, middle .75, teen .8).
 - Not matched → `repeatTarget` stays, the prompt says "do NOT move on, ask again", new `[[REPEAT]]` markers are ignored,
-  and the day **cannot complete**. Matched → Sunny praises and continues. No skip button (owner requirement) – see TODO.
+  and the day **cannot complete**. Matched → Sophia praises and continues. No skip button (owner requirement) – see TODO.
 - Pending repeat is saved with the day's progress (survives reload). Logged: `repeat_requested`, `repeat_retry`, `repeat_done`.
 
 ## Voice only + "Say:" card
 - **No typing and no mic toggle in the UI** – the child only speaks. Listening is always on; if an error switches it off,
   the warning shows a **Try again** button (`retryListening`). Unsupported browsers get a "use Chrome or Edge" notice.
   Testing: `?debug=1` exposes `window.sunnySay(text)`.
-- When Sunny asks the child to say something she ends with `[[SAY: <words>]]` (fallback: `detectSayPhrase` in repeat.js).
+- When Sophia asks the child to say something she ends with `[[SAY: <words>]]` (fallback: `detectSayPhrase` in repeat.js).
   The words show in the cyan **"Your turn! Say:"** card under the captions and stay until the child answers – the karaoke
   caption scrolls away, the card doesn't. Corrections use the yellow gated `[[REPEAT: …]]` card instead (REPEAT wins).
 
@@ -96,7 +97,7 @@ SVG only – **no emoji anywhere in the UI or spoken replies**. Files in `public
 
 ## Two deployments
 1. **Explainer website** (Bangla, static) in `site/` → Cloudflare (Workers static assets – Cloudflare's successor to Pages):
-   `cd site && npx wrangler deploy` → **https://english-speaking-ai.rasel.me** (custom domain; also sunny-english.raselahmed7.workers.dev). Config `site/wrangler.jsonc` (assets = this
+   `cd site && npx wrangler deploy` → **https://english-speaking-ai-app.porashona.bd** (custom domain; also sunny-english.raselahmed7.workers.dev). Config `site/wrangler.jsonc` (assets = this
    folder; `.assetsignore` keeps the config private). Never run wrangler from the repo root – it would try to upload the app.
    **Auto-deploy**: `.github/workflows/deploy-site.yml` deploys `site/` on every push to `main` that touches `site/**`
    (needs repo secrets `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID`). Released (v0.14.0): install section has the git clone steps + "অনলাইনে শুরু করুন" links to the live app.
@@ -119,7 +120,7 @@ SVG only – **no emoji anywhere in the UI or spoken replies**. Files in `public
   gemma3:27b offered on 32 GB+ / ≥20 GB VRAM · too small → cloud API. Logic in `system.recommend` (tested).
 - Step 2 choices: local model (Ollama) · OpenRouter-compatible API (base URL + key + model; presets OpenRouter/OpenAI/Groq/
   LM Studio) · assistant CLIs found on the PC (Claude Code, Codex CLI, Gemini CLI) · custom command (stdin→stdout).
-- Step 3: download (local, real progress from Ollama) → **Test Sunny** (one real reply) → Save (only after a passing test).
+- Step 3: download (local, real progress from Ollama) → **Test Sophia** (one real reply) → Save (only after a passing test).
 - Settings live in `config/settings.json` (git-ignored, mode 600 – may hold an API key). The key is never sent back to the
   browser (only a hint); an empty key field keeps the saved key. Env vars (LLM_BACKEND, LLM_MODEL, OPENAI_*) override.
 - **Simulation**: `?setup=1&simulate=low|mid|high` fakes the computer; download/test are simulated and nothing is saved.
@@ -148,15 +149,19 @@ SVG only – **no emoji anywhere in the UI or spoken replies**. Files in `public
 ## Voice + avatar rules
 - HeadTTS runs as a child process; its `transformersModule` is an **absolute path** (a stray nested
   `node_modules/@huggingface/transformers` dir broke module resolution once). Model cache: `node_modules/@huggingface/transformers/.cache`.
-- The browser streams replies sentence by sentence (`splitForStreaming` → `/api/tts` per part) so Sunny starts talking sooner.
+- The browser streams replies sentence by sentence (`splitForStreaming` → `/api/tts` per part) so Sophia starts talking sooner.
 - The playback AudioContext is created inside the Start click (autoplay rules) and passed to TalkingHead.
 - Fallback ladder: Kokoro+3D → Kokoro+2D face (no WebGL) → browser speechSynthesis (TTS down twice).
+- **Kid avatar** (owner request, `public/js/kid.mjs`, `KID` constants): in TalkingHead's `onpreprocess` hook the
+  head meshes are warped in bind pose (cranium, lid opening, nose, lower face, cheeks – eyeball mesh never moved: the
+  eye bones pivot on it) and Spine/Neck/Head bones get scales (child body, near-adult head, short neck). `?kid=off`.
+  Check changes with headless renders (front, side, jaw open, eye contact).
 - Camera: `cameraView 'head'`, `cameraDistance 0.4`, `cameraY 0.35` – tuned so face+shoulders fill the frame.
 
 ## Design (public/styles.css)
 - Neon, kid-friendly, full window height. Colours are CSS variables at the top (`--cyan --pink --lime --yellow --purple`,
   glow presets `--glow-*`). `--ok/--warn/--err` are aliases used by app.js.
-- Glow meaning is consistent: **lime = listening / done / words said**, **pink = Sunny speaking / current day**,
+- Glow meaning is consistent: **lime = listening / done / words said**, **pink = Sophia speaking / current day**,
   **cyan = thinking / info**, **yellow = selected / current caption word**.
 - Screens are `100dvh` grids (full window height); body doesn't scroll on desktop (panels scroll inside). Below 900px wide
   everything stacks. **Never request device full screen** (owner decision) – the full-height layout is enough.

@@ -231,7 +231,7 @@
         "Make a question for this answer: I am thirteen years old.",
         "Make a question for this answer: I play football after school."
       ],
-      "challenges": [ { "kind": "questions", "prompt": "Ask Sunny ten questions in English, using different question words.", "count": 10 } ]
+      "challenges": [ { "kind": "questions", "prompt": "Ask Sophia ten questions in English, using different question words.", "count": 10 } ]
     },
     {
       "day": 7, "title": "Week 1 speaking test", "type": "assessment",
@@ -253,7 +253,7 @@
         { "kind": "talk", "prompt": "Talk about your family.", "seconds": 60 },
         { "kind": "talk", "prompt": "Describe your daily routine.", "seconds": 60 },
         { "kind": "talk", "prompt": "Talk about your school.", "seconds": 60 },
-        { "kind": "questions", "prompt": "Ask Sunny five questions.", "count": 5 }
+        { "kind": "questions", "prompt": "Ask Sophia five questions.", "count": 5 }
       ]
     },
     {
@@ -343,7 +343,7 @@
         { "speaker": "Shopkeeper", "text": "Certainly." },
         { "speaker": "Customer", "text": "Thank you. I'll take it." }
       ],
-      "challenges": [ { "kind": "roleplay", "prompt": "Role-play: you are the customer and Sunny is the shopkeeper. Buy a shirt.", "turns": 4, "role": "shopkeeper" } ]
+      "challenges": [ { "kind": "roleplay", "prompt": "Role-play: you are the customer and Sophia is the shopkeeper. Buy a shirt.", "turns": 4, "role": "shopkeeper" } ]
     },
     {
       "day": 11, "title": "Talking about friends", "type": "lesson",
@@ -391,7 +391,7 @@
         { "speaker": "A", "text": "Thank you!" },
         { "speaker": "B", "text": "You're welcome!" }
       ],
-      "challenges": [ { "kind": "roleplay", "prompt": "Role-play: Sunny is a visitor who is lost. Give Sunny directions to a place in your town.", "turns": 4, "role": "lost visitor" } ]
+      "challenges": [ { "kind": "roleplay", "prompt": "Role-play: Sophia is a visitor who is lost. Give Sophia directions to a place in your town.", "turns": 4, "role": "lost visitor" } ]
     },
     {
       "day": 13, "title": "Talking about feelings", "type": "lesson",
@@ -428,9 +428,9 @@
         "I can ask for directions.", "I can talk about my feelings."
       ],
       "challenges": [
-        { "kind": "roleplay", "prompt": "Role-play: order food at a restaurant. Sunny is the waiter.", "turns": 3, "role": "waiter" },
-        { "kind": "roleplay", "prompt": "Role-play: buy clothes at a shopping mall. Sunny is the shop assistant.", "turns": 3, "role": "shop assistant" },
-        { "kind": "roleplay", "prompt": "Role-play: meet a new friend. Sunny is a new student.", "turns": 3, "role": "new student" },
+        { "kind": "roleplay", "prompt": "Role-play: order food at a restaurant. Sophia is the waiter.", "turns": 3, "role": "waiter" },
+        { "kind": "roleplay", "prompt": "Role-play: buy clothes at a shopping mall. Sophia is the shop assistant.", "turns": 3, "role": "shop assistant" },
+        { "kind": "roleplay", "prompt": "Role-play: meet a new friend. Sophia is a new student.", "turns": 3, "role": "new student" },
         { "kind": "talk", "prompt": "Speak about your everyday life.", "seconds": 180 }
       ]
     },
@@ -476,7 +476,7 @@
         "explanation": "Most questions use a question word, then do or does, then the person, then the verb. With be, put is or are after the question word.",
         "examples": ["Where do you study?", "What does she like?", "Why are you happy?"]
       },
-      "challenges": [ { "kind": "questions", "prompt": "Ask Sunny fifteen different questions.", "count": 15 } ]
+      "challenges": [ { "kind": "questions", "prompt": "Ask Sophia fifteen different questions.", "count": 15 } ]
     },
     {
       "day": 17, "title": "Describing people", "type": "lesson",
@@ -598,7 +598,7 @@
         { "speaker": "A", "text": "Would you like to study together?" },
         { "speaker": "B", "text": "That sounds great!" }
       ],
-      "challenges": [ { "kind": "roleplay", "prompt": "Role-play a phone call: call Sunny and invite Sunny to study together.", "turns": 5, "role": "friend answering the phone" } ]
+      "challenges": [ { "kind": "roleplay", "prompt": "Role-play a phone call: call Sophia and invite Sophia to study together.", "turns": 5, "role": "friend answering the phone" } ]
     },
     {
       "day": 23, "title": "Making plans", "type": "lesson",
@@ -615,7 +615,7 @@
         "What are you doing this weekend?", "Would you like to go to the cinema?", "That sounds like a good idea.",
         "I'm afraid I can't.", "Let's meet at ___.", "See you there!", "I am looking forward to it."
       ],
-      "challenges": [ { "kind": "roleplay", "prompt": "Role-play: make plans with Sunny for the school holiday.", "turns": 5, "role": "friend" } ]
+      "challenges": [ { "kind": "roleplay", "prompt": "Role-play: make plans with Sophia for the school holiday.", "turns": 5, "role": "friend" } ]
     },
     {
       "day": 24, "title": "Talking about technology", "type": "lesson",
@@ -676,8 +676,8 @@
       ],
       "questions": ["Losing your mobile phone", "Forgetting your homework", "Missing the school bus", "Helping a friend", "Preparing for an examination"],
       "challenges": [
-        { "kind": "roleplay", "prompt": "Role-play: you lost your mobile phone. Sunny is your friend helping you.", "turns": 3, "role": "helpful friend" },
-        { "kind": "roleplay", "prompt": "Role-play: you missed the school bus. Sunny is your parent.", "turns": 3, "role": "parent" }
+        { "kind": "roleplay", "prompt": "Role-play: you lost your mobile phone. Sophia is your friend helping you.", "turns": 3, "role": "helpful friend" },
+        { "kind": "roleplay", "prompt": "Role-play: you missed the school bus. Sophia is your parent.", "turns": 3, "role": "parent" }
       ]
     },
     {
@@ -713,7 +713,7 @@
       ],
       "challenges": [
         { "kind": "talk", "prompt": "Choose one debate topic. Give your opinion, two reasons and a conclusion.", "seconds": 120 },
-        { "kind": "roleplay", "prompt": "Debate: Sunny takes the other side. Respond to Sunny's opinion politely.", "turns": 3, "role": "debate opponent" }
+        { "kind": "roleplay", "prompt": "Debate: Sophia takes the other side. Respond to Sophia's opinion politely.", "turns": 3, "role": "debate opponent" }
       ]
     },
     {
@@ -730,8 +730,8 @@
         "What mistakes did you notice?", "What do you want to improve?"
       ],
       "challenges": [
-        { "kind": "talk", "prompt": "Greet Sunny and talk about your breakfast today.", "seconds": 45 },
-        { "kind": "questions", "prompt": "Ask Sunny five questions.", "count": 5 },
+        { "kind": "talk", "prompt": "Greet Sophia and talk about your breakfast today.", "seconds": 45 },
+        { "kind": "questions", "prompt": "Ask Sophia five questions.", "count": 5 },
         { "kind": "talk", "prompt": "Talk about your favourite movie and your plans for tomorrow.", "seconds": 180 }
       ]
     },
@@ -743,7 +743,7 @@
       "challenges": [
         { "kind": "talk", "prompt": "Test 1: Introduce yourself – your name and age, family, school, hobbies, favourite subject and future goals.", "seconds": 120 },
         { "kind": "talk", "prompt": "Test 2: Talk about your daily routine, school activities, favourite activities and weekend plans.", "seconds": 120 },
-        { "kind": "roleplay", "prompt": "Test 3: Have a conversation with Sunny about school, friends, food, sports and hobbies.", "turns": 6, "role": "classmate" },
+        { "kind": "roleplay", "prompt": "Test 3: Have a conversation with Sophia about school, friends, food, sports and hobbies.", "turns": 6, "role": "classmate" },
         { "kind": "talk", "prompt": "Test 4: Why is learning English important for students? Give at least three reasons and examples.", "seconds": 180 },
         { "kind": "talk", "prompt": "Test 5: Give a presentation: My Dream Job, My Favourite Country, My Best Friend, My School, My Future Goals or The Importance of Education.", "seconds": 300 }
       ]

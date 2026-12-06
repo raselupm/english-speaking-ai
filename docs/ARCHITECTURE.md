@@ -31,11 +31,11 @@
 
 ## Repeat-after-correction gate
 ```
-child: "yesterday I go to park"      → Sunny corrects + [[REPEAT: Yesterday I went to the park.]]
+child: "yesterday I go to park"      → Sophia corrects + [[REPEAT: Yesterday I went to the park.]]
                                         server: repeatTarget = that sentence → card "Your turn! Say it"
 child: "I like ice cream"             → matchRepeat score .11 < .7 → still pending, prompt: "do NOT move on, ask again"
 child: "yesterday I went to park"     → score .56 → still pending (card shakes, try dots fill)
-child: "yesterday I went to the park" → score 1.0 → repeat_done → Sunny praises and continues; day may complete again
+child: "yesterday I went to the park" → score 1.0 → repeat_done → Sophia praises and continues; day may complete again
 ```
 The decision is made in code (server/repeat.js), never by the model; while pending, the day cannot complete.
 
@@ -43,7 +43,7 @@ The decision is made in code (server/repeat.js), never by the model; while pendi
 `[[SAY: words]]` (or the `detectSayPhrase` fallback) → `sayTarget` → cyan card that stays visible while the child reads
 and speaks; replaced by the next reply's target or hidden. A pending REPEAT takes priority over SAY.
 
-Phases: `idle → thinking → speaking → listening → thinking …` (+ `paused`, and `done` once the day is finished – the mic stays off and the "Go to Day N" card shows). The recognizer is off while Sunny speaks
+Phases: `idle → thinking → speaking → listening → thinking …` (+ `paused`, and `done` once the day is finished – the mic stays off and the "Go to Day N" card shows). The recognizer is off while Sophia speaks
 (no echo loop). Watchdogs recover if speech never starts.
 
 ## Speaking fallbacks

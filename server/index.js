@@ -221,7 +221,7 @@ async function handleChat(req, res, reqId) {
         challengesDone++;
         challengeActive = false;
       } else {
-        forceChallengeStart = true; // try again after Sunny's encouragement
+        forceChallengeStart = true; // try again after Sophia's encouragement
       }
     } else if (current.kind === 'questions') {
       if (curriculum.isQuestion(text)) challengeProgress++;
@@ -319,7 +319,7 @@ async function handleChat(req, res, reqId) {
   let bridgeMs = null;
   let modelSaysDone = false;
   let modelStartsChallenge = false;
-  let sayTarget = null; // words Sunny asked the child to say – stays on screen until they answer
+  let sayTarget = null; // words Sophia asked the child to say – stays on screen until they answer
   try {
     const result = await llm.ask({
       systemPrompt: buildSystemPrompt(
@@ -368,7 +368,7 @@ async function handleChat(req, res, reqId) {
     log.error('bridge_failed', { reqId, sessionId: v.sessionId, code: err.code, message: err.message });
   }
 
-  // Start the challenge: when due (Sunny introduced it – or we add a short intro if she forgot), or a talk retry.
+  // Start the challenge: when due (Sophia introduced it – or we add a short intro if she forgot), or a talk retry.
   let challengeStart = null;
   if ((dueCtx || forceChallengeStart) && !repeatTarget) {
     // Model forgot [[CHALLENGE]] (common with small local models): drop its trailing question so the child isn't asked
@@ -407,11 +407,11 @@ async function handleChat(req, res, reqId) {
     lessonComplete,
     justCompleted,
     dayFinished: justCompleted, // browser stops listening and shows the "Go to next day" card
-    // On screen "Say it" card: a pending correction wins; otherwise what Sunny asked the child to say.
+    // On screen "Say it" card: a pending correction wins; otherwise what Sophia asked the child to say.
     sayTarget: justCompleted || repeatTarget || challengeStart ? null : sayTarget,
     repeatTarget, // sentence the child must say next (null = free to continue)
     repeatAttempts: repeatTarget && repeatTarget === pendingIn ? attemptsIn + (isTalkResult ? 0 : 1) : 0,
-    challengeStart, // challenge to begin after Sunny finishes speaking (talk → timed mode in the browser)
+    challengeStart, // challenge to begin after Sophia finishes speaking (talk → timed mode in the browser)
     needed: evaluation ? evaluation.needed : undefined,
     minTurns: evaluation ? evaluation.minTurns : undefined,
   });

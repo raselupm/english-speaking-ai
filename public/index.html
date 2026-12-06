@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#0b0726" />
-  <title>Talk with Sunny – English Speaking Buddy</title>
+  <title>Talk with Sophia – English Speaking Buddy</title>
   <!-- Fredoka from Google Fonts, self-hosted (Fontsource) so it works offline and children's IPs aren't sent to Google -->
   <link rel="preload" href="/vendor/fredoka/files/fredoka-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/vendor/fredoka/wght.css" />
@@ -27,11 +27,11 @@
   </div>
 
 
-  <!-- ───────────── First-run setup: check the computer, choose Sunny's brain ───────────── -->
+  <!-- ───────────── First-run setup: check the computer, choose Sophia's brain ───────────── -->
   <main id="setup" class="screen" aria-labelledby="setup-title">
     <section class="panel setup-card">
       <header class="setup-head">
-        <h1 id="setup-title"><span class="neon-word">Set up</span> <span class="brand">Sunny</span></h1>
+        <h1 id="setup-title"><span class="neon-word">Set up</span> <span class="brand">Sophia</span></h1>
         <ol class="setup-steps" aria-label="Setup steps">
           <li data-step="1"><span>1</span>Your computer</li>
           <li data-step="2"><span>2</span>Choose the brain</li>
@@ -55,7 +55,7 @@
 
       <!-- Step 2 -->
       <div id="setup-step-2" class="setup-step" hidden>
-        <div class="brain-options" role="radiogroup" aria-label="Sunny's brain">
+        <div class="brain-options" role="radiogroup" aria-label="Sophia's brain">
           <div class="brain-card" tabindex="0" data-provider="ollama">
             <input type="radio" name="provider" value="ollama" />
             <div class="brain-body">
@@ -104,7 +104,7 @@
       <!-- Step 3 -->
       <div id="setup-step-3" class="setup-step" hidden>
         <div class="ready-box">
-          <p class="ready-kicker">Sunny's brain</p>
+          <p class="ready-kicker">Sophia's brain</p>
           <h3 id="ready-title"></h3>
           <p id="ready-desc"></p>
           <div id="download-box" class="download-box" hidden>
@@ -119,7 +119,7 @@
         <div class="setup-actions">
           <button id="setup-back-3" class="ghost-btn" type="button"><span class="icon i-arrow-left"></span>Back</button>
           <button id="setup-download" class="ghost-btn" type="button" hidden><span class="icon i-arrow-right"></span>Download</button>
-          <button id="setup-test" class="ghost-btn" type="button"><span class="icon i-mic"></span>Test Sunny</button>
+          <button id="setup-test" class="ghost-btn" type="button"><span class="icon i-mic"></span>Test Sophia</button>
           <button id="setup-save" class="start-btn small" type="button" disabled>Save and start <span class="icon i-check"></span></button>
         </div>
       </div>
@@ -132,14 +132,14 @@
       <div class="mascot-ring">
         <div id="landing-face" class="landing-face" aria-hidden="true"></div>
       </div>
-      <h1 id="landing-title"><span class="neon-word">Talk</span> with <span class="brand">Sunny</span></h1>
-      <p class="lead">Speak English in <b>30 days</b>! Just talk – Sunny listens, teaches and talks back.</p>
+      <h1 id="landing-title"><span class="neon-word">Talk</span> with <span class="brand">Sophia</span></h1>
+      <p class="lead">Speak English in <b>30 days</b>! Just talk – Sophia listens, teaches and talks back.</p>
       <ul class="hero-badges" aria-hidden="true">
         <li><span class="icon i-mic"></span>Talk</li>
         <li><span class="icon i-star"></span>Learn words</li>
         <li><span class="icon i-trophy"></span>Win days</li>
       </ul>
-      <p id="bridge-status" class="bridge-status" aria-live="polite">Checking Sunny's brain…</p>
+      <p id="bridge-status" class="bridge-status" aria-live="polite">Checking Sophia's brain…</p>
       <button id="change-brain" class="link-btn" type="button">Change AI brain</button>
       <div id="account" class="account" hidden></div>
     </section>
@@ -200,7 +200,7 @@
   </main>
 
   <!-- ───────────── Lesson stage ───────────── -->
-  <main id="stage" class="screen" aria-label="Lesson with Sunny">
+  <main id="stage" class="screen" aria-label="Lesson with Sophia">
     <div class="stage-left">
       <header class="stage-header">
         <button id="back-btn" class="ghost-btn" title="Back to my plan"><span class="icon i-arrow-left"></span>My plan</button>
@@ -212,9 +212,9 @@
         <div id="mic-halo" class="mic-halo" aria-hidden="true"></div>
         <div id="avatar3d" class="avatar3d" aria-hidden="true"></div>
         <div id="face" class="face" aria-hidden="true" hidden></div>
-        <div id="avatar-loading" class="avatar-loading" hidden>Sunny is getting ready… <span id="avatar-pct"></span></div>
+        <div id="avatar-loading" class="avatar-loading" hidden>Sophia is getting ready… <span id="avatar-pct"></span></div>
 
-        <!-- Timed speaking challenge: Sunny listens quietly while the child talks -->
+        <!-- Timed speaking challenge: Sophia listens quietly while the child talks -->
         <div id="talk-hud" class="talk-hud" hidden aria-live="polite">
           <p class="talk-label"><span class="icon i-mic"></span>Speaking challenge</p>
           <p id="talk-prompt" class="talk-prompt"></p>

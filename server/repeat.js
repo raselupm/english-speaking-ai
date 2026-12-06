@@ -3,10 +3,10 @@
 /**
  * "Repeat after me" gate for grammar corrections.
  *
- * When Sunny corrects a mistake she ends her reply with  [[REPEAT: <corrected sentence>]].
+ * When Sophia corrects a mistake she ends her reply with  [[REPEAT: <corrected sentence>]].
  * The server strips that marker, sends the sentence to the browser as `repeatTarget`, and on the next turn
  * checks — in code, not by the model — whether the child said it. Until they do, the lesson does not move on
- * (the prompt tells Sunny to ask again, the target stays pending, and the day cannot complete).
+ * (the prompt tells Sophia to ask again, the target stays pending, and the day cannot complete).
  *
  * Matching is lenient because children and speech recognition are imperfect:
  *   - case/punctuation ignored, common contractions expanded on both sides ("I'm" = "I am")
@@ -79,7 +79,7 @@ function sanitizeSay(s) {
 }
 
 /**
- * Fallback when the model forgets [[SAY: ...]]: find what Sunny asked the child to say in the reply text.
+ * Fallback when the model forgets [[SAY: ...]]: find what Sophia asked the child to say in the reply text.
  * Prefers quoted phrases after "say", then "Say it with me: <words>".
  */
 function detectSayPhrase(reply) {

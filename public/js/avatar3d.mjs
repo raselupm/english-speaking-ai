@@ -8,8 +8,11 @@
  * (non-module) app.js. If WebGL or loading fails, app.js falls back to the 2D SVG face.
  */
 import { TalkingHead } from 'talkinghead';
+import { makeKid } from './kid.mjs';
 
 const AVATAR_URL = '/avatars/mpfb.glb';
+// Sophia is a ~9-year-old: the adult model is reshaped at load (owner request). ?kid=off shows the original adult.
+const KID_ON = new URLSearchParams(location.search).get('kid') !== 'off';
 
 class Avatar3D {
   constructor(head) {
@@ -42,6 +45,16 @@ class Avatar3D {
       { url: AVATAR_URL, body: 'F', avatarMood: 'happy', lipsyncLang: 'en' },
       (ev) => {
         if (onProgress && ev && ev.lengthComputable) onProgress(Math.round((ev.loaded / ev.total) * 100));
+      },
+      (gltf) => {
+        if (!KID_ON) return;
+        try {
+          const t0 = performance.now();
+          const r = makeKid(gltf);
+          window.clog && clog('kid_avatar', { meshes: r.meshes, ms: Math.round(performance.now() - t0) });
+        } catch (err) {
+          window.clog && clog.error('kid_avatar_failed', { message: err.message });
+        }
       }
     );
     // Render only when visible to save battery.

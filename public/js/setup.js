@@ -1,5 +1,5 @@
 /**
- * First-run setup screen: check the computer → recommend / choose Sunny's brain → download / test → save.
+ * First-run setup screen: check the computer → recommend / choose Sophia's brain → download / test → save.
  *
  * Shown automatically when no brain has been chosen yet (config/settings.json missing), or with ?setup=1.
  * Simulation for checking other computers: ?setup=1&simulate=low|mid|high – fake specs, fake download, fake test,
@@ -155,7 +155,7 @@
       const have = (st.data.ollama.installedModels || []).includes(c.ollama.model);
       $('#ready-title').textContent = `${t.label} on this computer`;
       if (have && !SIMULATE) {
-        $('#ready-desc').textContent = 'Already downloaded. Press Test Sunny to check it works.';
+        $('#ready-desc').textContent = 'Already downloaded. Press Test Sophia to check it works.';
       } else {
         $('#ready-desc').textContent = `First, download the model once (${t.sizeGB} GB). It stays on this computer – not in the app folder.`;
         $('#setup-download').hidden = false;
@@ -230,19 +230,19 @@
     $('#setup-download').hidden = true;
     $('#setup-download').disabled = false;
     $('#setup-test').hidden = false;
-    $('#ready-desc').textContent = 'Downloaded. Now let Sunny say hello.';
+    $('#ready-desc').textContent = 'Downloaded. Now let Sophia say hello.';
     test();
   }
 
   async function test() {
     const c = choice();
     $('#setup-test').disabled = true;
-    showTest(true, 'Sunny is thinking…');
+    showTest(true, 'Sophia is thinking…');
     $('#test-box').className = 'test-box';
     if (SIMULATE) {
       await new Promise((r) => setTimeout(r, 900));
       st.tested = true;
-      showTest(true, 'Hello there! I am Sunny, and I can not wait to talk with you! (simulated)');
+      showTest(true, 'Hello there! I am Sophia, and I can not wait to talk with you! (simulated)');
       $('#setup-save').disabled = false;
       $('#setup-test').disabled = false;
       return;

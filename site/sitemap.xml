@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://english-speaking-ai.rasel.me/</loc>
+    <loc>https://english-speaking-ai-app.porashona.bd/</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <image:image><image:loc>https://english-speaking-ai.rasel.me/images/og-image.jpg</image:loc></image:image>
-    <image:image><image:loc>https://english-speaking-ai.rasel.me/images/lesson.jpg</image:loc></image:image>
-    <image:image><image:loc>https://english-speaking-ai.rasel.me/images/repeat.jpg</image:loc></image:image>
-    <image:image><image:loc>https://english-speaking-ai.rasel.me/images/challenge.jpg</image:loc></image:image>
+    <image:image><image:loc>https://english-speaking-ai-app.porashona.bd/images/og-image.jpg</image:loc></image:image>
+    <image:image><image:loc>https://english-speaking-ai-app.porashona.bd/images/lesson.jpg</image:loc></image:image>
+    <image:image><image:loc>https://english-speaking-ai-app.porashona.bd/images/repeat.jpg</image:loc></image:image>
+    <image:image><image:loc>https://english-speaking-ai-app.porashona.bd/images/challenge.jpg</image:loc></image:image>
   </url>
 </urlset>

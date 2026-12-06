@@ -36,4 +36,4 @@ wherever it sits:
 1. Draw a 24×24 SVG (`fill="currentColor"` or `stroke="currentColor"`, rounded joins), save as `public/icons/<name>.svg`.
 2. Add `.i-<name> { --src: url(/icons/<name>.svg); }` in `public/styles.css` (icons section).
 3. Copy it to `docs/icons/` and add a row to the table above.
-4. Never use emoji in the UI or in Sunny's spoken replies.
+4. Never use emoji in the UI or in Sophia's spoken replies.

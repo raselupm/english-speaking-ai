@@ -40,14 +40,14 @@ restart after editing). A broken file stops the server with an error, on purpose
       "vocabulary": [ { "word": "name", "example": "My name is Adam." } ],   // words the child must SAY (detected)
       "sentences": ["Hello! My name is ___."],     // "How to say it" – shown and modelled
       "grammar": { "title": "Present simple", "explanation": "…", "examples": ["She plays football."] },  // optional
-      "conversation": [ { "speaker": "A", "text": "Hello! What's your name?" } ],                         // optional, Sunny role-plays it
+      "conversation": [ { "speaker": "A", "text": "Hello! What's your name?" } ],                         // optional, Sophia role-plays it
       "questions": ["What is your name?"],          // optional practice questions / spoken worksheet
       "quiz": ["She ___ to school every day. (go)"],// optional spoken grammar quiz (assessment days)
       "selfCheck": ["I can introduce myself."],     // optional, shown to the tutor for test days
       "challenges": [                               // at least one; ALL must be done to complete the day
         { "kind": "talk", "prompt": "Speak about yourself for one minute.", "seconds": 60 },
-        { "kind": "questions", "prompt": "Ask Sunny ten questions.", "count": 10 },
-        { "kind": "roleplay", "prompt": "You are the customer, Sunny is the shopkeeper.", "turns": 4, "role": "shopkeeper" }
+        { "kind": "questions", "prompt": "Ask Sophia ten questions.", "count": 10 },
+        { "kind": "roleplay", "prompt": "You are the customer, Sophia is the shopkeeper.", "turns": 4, "role": "shopkeeper" }
       ]
     }
   ]
@@ -55,15 +55,15 @@ restart after editing). A broken file stops the server with an error, on purpose
 ```
 
 ## How a day is taught and completed
-- Sunny teaches in steps: warm-up → vocabulary with examples → "Say it with me" sentences → grammar focus →
+- Sophia teaches in steps: warm-up → vocabulary with examples → "Say it with me" sentences → grammar focus →
   practice conversation → practice questions → phrase of the day. Corrections must be repeated (yellow card).
-- When enough target words are said, the server makes the **speaking challenge** due; Sunny introduces it and ends
+- When enough target words are said, the server makes the **speaking challenge** due; Sophia introduces it and ends
   with `[[CHALLENGE]]` (if she forgets, the server adds a one-line intro and starts it anyway).
-  - **talk** – timed mode in the browser: Sunny is silent, a timer runs, continuous listening; the whole talk is sent at
+  - **talk** – timed mode in the browser: Sophia is silent, a timer runs, continuous listening; the whole talk is sent at
     the end. Passed at **75 %** of the target time (`TALK_PASS_RATIO`) – too short → encouragement and the timer restarts.
-  - **questions** – the child asks Sunny questions; each utterance that looks like a question counts (`isQuestion`).
-  - **roleplay** – Sunny plays the role for N turns.
+  - **questions** – the child asks Sophia questions; each utterance that looks like a question counts (`isQuestion`).
+  - **roleplay** – Sophia plays the role for N turns.
 - A day completes when: enough target words said (`COMPLETION[band].wordsRatio`) **and** every challenge is done
-  (or, without challenges, `minTurns` reached). Then Sunny gives short feedback, congratulates and points to the next day –
+  (or, without challenges, `minTurns` reached). Then Sophia gives short feedback, congratulates and points to the next day –
   no more questions.
 - Assessment days (7, 14, 21, 29, 30 in the Year 8 track) chain several challenges, e.g. the final exam's five tests.

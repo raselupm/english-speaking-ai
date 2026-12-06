@@ -1,5 +1,5 @@
 /**
- * Sunny – main app controller.
+ * Sophia – main app controller.
  *
  * Flow:  landing (age → 30-day plan → pick day) → mic permission → lesson stage:
  *        greeting → listen (SpeechRecognition) → /api/chat → speak → listen …
@@ -10,7 +10,7 @@
  *   3. Browser speechSynthesis (if the TTS service is down)
  *
  * Progress (words said, turns, completed days) is stored on this device only (SunnyProgress).
- * Phases: idle | listening | thinking | speaking | paused. The recognizer is off while Sunny speaks.
+ * Phases: idle | listening | thinking | speaking | paused. The recognizer is off while Sophia speaks.
  */
 (function () {
   'use strict';
@@ -30,7 +30,7 @@
   // Kokoro speed per age band (1 = natural). Browser-voice rate uses the same table.
   const VOICE_SPEED = { little: 0.85, early: 0.92, middle: 0.97, teen: 1.0 };
   const PREFERRED_BROWSER_VOICES = ['Samantha', 'Google US English', 'Microsoft Aria', 'Microsoft Jenny', 'Karen', 'Moira'];
-  const PHASE_LABEL = { idle: 'Ready', listening: 'Listening…', thinking: 'Thinking…', speaking: 'Sunny is talking', paused: 'Paused', done: 'Day complete!', challenge: 'Your turn to talk!' };
+  const PHASE_LABEL = { idle: 'Ready', listening: 'Listening…', thinking: 'Thinking…', speaking: 'Sophia is talking', paused: 'Paused', done: 'Day complete!', challenge: 'Your turn to talk!' };
   const FALLBACK_PROFILES = [
     { id: 'little', label: 'Little Learners (4–6)', minAge: 4, maxAge: 6 },
     { id: 'early', label: 'Young Explorers (7–9)', minAge: 7, maxAge: 9 },
@@ -142,7 +142,7 @@
       $('#plan').hidden = false;
     } catch (err) {
       clog.error('plan_load_failed', { message: err.message });
-      showLandingError('Could not load the lesson plan. Is the Sunny server running?');
+      showLandingError('Could not load the lesson plan. Is the Sophia server running?');
     }
   }
 
@@ -306,7 +306,7 @@
       clog('health', { brainOk: Boolean(b.ok), backend: b.backend, model: b.model, brainError: b.error, ttsReady: Boolean(t.ready), ttsError: t.error });
       if ((t.running && !t.ready) || b.downloading) setTimeout(checkHealth, 4000);
     } catch (err) {
-      el.innerHTML = `<span class="dot" style="background:var(--err)"></span>Cannot reach the Sunny server. Is <code>npm start</code> running?`;
+      el.innerHTML = `<span class="dot" style="background:var(--err)"></span>Cannot reach the Sophia server. Is <code>npm start</code> running?`;
       clog.error('health_failed', { message: err.message });
     }
   }
@@ -328,7 +328,7 @@
       case 'NotReadableError':
         return 'The microphone is busy in another app. Close that app and try again.';
       default:
-        return 'Sunny could not use the microphone. Please try again, or ask a grown-up for help.';
+        return 'Sophia could not use the microphone. Please try again, or ask a grown-up for help.';
     }
   }
 
@@ -351,7 +351,7 @@
 
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
       clog.error('mic_unsupported', { secureContext: window.isSecureContext });
-      showLandingError('This browser cannot use a microphone here. Please open Sunny in Chrome or Edge.');
+      showLandingError('This browser cannot use a microphone here. Please open Sophia in Chrome or Edge.');
       startBtn.disabled = false;
       return;
     }
@@ -378,7 +378,7 @@
 
     if (!SpeechRec) {
       clog.warn('speech_recognition_unsupported', {});
-      showNotice('Sunny listens with your voice, which works in Chrome or Edge. Please open Sunny in one of those browsers.', 'warn');
+      showNotice('Sophia listens with your voice, which works in Chrome or Edge. Please open Sophia in one of those browsers.', 'warn');
     }
 
     await ensureAvatar();
@@ -442,7 +442,7 @@
       challengesDone: saved.challengesDone || 0, // speaking challenges finished today
       challenge: null, // running challenge { index, kind, prompt, seconds|count|turns, active, progress }
     };
-    state.talkPending = null; // a timed talk to start as soon as Sunny finishes speaking
+    state.talkPending = null; // a timed talk to start as soon as Sophia finishes speaking
     state.sessionId = crypto.randomUUID();
     clog.setSession(state.sessionId);
     state.history = [];
@@ -470,7 +470,7 @@
       speak(data.reply);
     } catch (err) {
       clog.error('start_failed', { message: err.message });
-      speak(`Hi! I'm Sunny. Today is Day ${day}: ${state.lesson.title}. Are you ready?`);
+      speak(`Hi! I'm Sophia. Today is Day ${day}: ${state.lesson.title}. Are you ready?`);
     }
   }
 
@@ -619,7 +619,7 @@
       lp.completed = Boolean(data.lessonComplete);
       const hadRepeat = lp.repeat;
       lp.repeat = data.repeatTarget ? { target: data.repeatTarget, attempts: data.repeatAttempts || 0 } : null;
-      lp.say = data.sayTarget || null; // words Sunny asked for – stay on screen until the child answers
+      lp.say = data.sayTarget || null; // words Sophia asked for – stay on screen until the child answers
       if (lp.say) clog('say_prompt', { phrase: lp.say });
       // Speaking challenges
       if (data.challengeResult) clog('challenge_result', { day: state.selectedDay, ...data.challengeResult });
@@ -640,7 +640,7 @@
       if (data.justCompleted) celebrate();
 
       if (data.source === 'offline') {
-        showNotice("Sunny's AI brain is offline right now, so Sunny is doing simple practice.", 'warn');
+        showNotice("Sophia's AI brain is offline right now, so Sophia is doing simple practice.", 'warn');
       } else {
         hideNotice();
       }
@@ -729,16 +729,16 @@
       state.recErrorStreak++;
       if (e.error === 'not-allowed' || e.error === 'service-not-allowed') {
         disableListening('not_allowed');
-        showNotice('Sunny cannot hear you. Please allow the microphone for this site, then press Try again.', 'error', { retry: true });
+        showNotice('Sophia cannot hear you. Please allow the microphone for this site, then press Try again.', 'error', { retry: true });
       } else if (e.error === 'network') {
         // Brave ships webkitSpeechRecognition but blocks Google's speech service → always "network".
         disableListening('network');
         clog.warn('rec_network_error', { isBrave: state.isBrave, online: navigator.onLine });
         showNotice(
           state.isBrave
-            ? 'Brave blocks voice listening. Please open Sunny in Chrome or Edge.'
+            ? 'Brave blocks voice listening. Please open Sophia in Chrome or Edge.'
             : navigator.onLine
-              ? "This browser's voice service is not responding. Press Try again, or open Sunny in Chrome or Edge."
+              ? "This browser's voice service is not responding. Press Try again, or open Sophia in Chrome or Edge."
               : 'Voice listening needs an internet connection. Connect, then press Try again.',
           'warn',
           { retry: !state.isBrave }
@@ -749,7 +749,7 @@
       if (state.recErrorStreak >= 3 && state.listeningEnabled) {
         disableListening('error_streak');
         clog.error('rec_disabled_after_errors', { lastError: e.error });
-        showNotice('Sunny is having trouble hearing you. Check the microphone, then press Try again.', 'warn', { retry: true });
+        showNotice('Sophia is having trouble hearing you. Check the microphone, then press Try again.', 'warn', { retry: true });
       }
     };
 
@@ -812,7 +812,7 @@
     if (state.phase === 'paused' || state.phase === 'listening') startListening();
   }
 
-  /** Mic volume → CSS var --mic-level, drawn as a halo behind Sunny while listening. */
+  /** Mic volume → CSS var --mic-level, drawn as a halo behind Sophia while listening. */
   function startLevelMeter(stream) {
     try {
       const Ctx = window.AudioContext || window.webkitAudioContext;
@@ -868,7 +868,7 @@
     speakBrowser(text, token);
   }
 
-  /** Group sentences into parts of ~80+ chars: the first part is short so Sunny starts talking sooner. */
+  /** Group sentences into parts of ~80+ chars: the first part is short so Sophia starts talking sooner. */
   function splitForStreaming(text) {
     const sentences = text.match(/[^.!?]+[.!?]+["')\]]*\s*|[^.!?]+$/g) || [text];
     const parts = [];
@@ -1225,7 +1225,7 @@
 
   function showAiThinking() {
     const el = $('#ai-caption');
-    el.innerHTML = '<div class="track"><span class="thinking-text">Sunny is thinking</span></div>';
+    el.innerHTML = '<div class="track"><span class="thinking-text">Sophia is thinking</span></div>';
     el.classList.add('thinking');
   }
 
@@ -1280,9 +1280,9 @@
   }
 
   // ───────────────────────── Speaking challenges ─────────────────────────
-  // talk      – timed monologue: Sunny stays quiet, a timer runs, the recognizer keeps listening (continuous) and the
+  // talk      – timed monologue: Sophia stays quiet, a timer runs, the recognizer keeps listening (continuous) and the
   //             whole speech is sent at the end with { seconds }. The server decides pass/fail (75% of target time).
-  // questions – the child asks Sunny N questions (counted by the server); roleplay – N turns in a scene.
+  // questions – the child asks Sophia N questions (counted by the server); roleplay – N turns in a scene.
 
   const TALK_END_SILENCE_AFTER_TARGET_MS = 2500; // target reached + this much quiet → done
   const TALK_END_SILENCE_MS = 7000; // stopped talking for this long → done (even if short)
@@ -1313,7 +1313,7 @@
     $('#talk-hud').hidden = false;
     $('#talk-prompt').textContent = ch.prompt;
     $('#talk-target').textContent = formatTime(ch.seconds);
-    $('#talk-live').textContent = 'Start talking – Sunny is listening…';
+    $('#talk-live').textContent = 'Start talking – Sophia is listening…';
     clog('talk_challenge_start', { day: state.selectedDay, seconds: ch.seconds, prompt: ch.prompt });
 
     if (SpeechRec && !DEBUG && state.listeningEnabled) {
@@ -1406,8 +1406,8 @@
       const progress = result && result.progress != null ? result.progress : ch.progress || 0;
       ch.progress = progress;
       el.innerHTML = ch.kind === 'questions'
-        ? `<span class="icon i-chat"></span>Ask Sunny questions: <b>${progress} / ${ch.count}</b>`
-        : `<span class="icon i-star"></span>Role-play${ch.role ? ` – Sunny is the ${escapeHtml(ch.role)}` : ''}: <b>turn ${progress} / ${ch.turns}</b>`;
+        ? `<span class="icon i-chat"></span>Ask Sophia questions: <b>${progress} / ${ch.count}</b>`
+        : `<span class="icon i-star"></span>Role-play${ch.role ? ` – Sophia is the ${escapeHtml(ch.role)}` : ''}: <b>turn ${progress} / ${ch.turns}</b>`;
       el.hidden = false;
     } else if (result && result.kind === 'talk') {
       el.innerHTML = result.passed
@@ -1429,7 +1429,7 @@
 
   // ───────────────────────── Day finished → next day ─────────────────────────
 
-  /** Big call-to-action over the avatar once the day is complete (shown after Sunny finishes talking). */
+  /** Big call-to-action over the avatar once the day is complete (shown after Sophia finishes talking). */
   function showFinishCard() {
     const l = state.lesson;
     const next = state.plan && state.plan.days[l.day];
@@ -1449,7 +1449,7 @@
 
   // ───────────────────────── Repeat after correction ─────────────────────────
   // The server decides (server/repeat.js) whether the child repeated the corrected sentence; until then
-  // `repeatTarget` stays set, Sunny keeps asking, and the day cannot complete. This card shows the sentence.
+  // `repeatTarget` stays set, Sophia keeps asking, and the day cannot complete. This card shows the sentence.
 
   function renderRepeatCard(result) {
     const card = $('#repeat-card');
@@ -1462,7 +1462,7 @@
       $('#repeat-icon').className = 'icon i-check';
       $('#repeat-label').textContent = 'You said it! Great job!';
       card.hidden = false;
-      // After the short celebration, show what Sunny asks for next (if anything).
+      // After the short celebration, show what Sophia asks for next (if anything).
       state.repeatHideTimer = setTimeout(showSayOrHide, 1800);
       return;
     }
@@ -1489,7 +1489,7 @@
     }
   }
 
-  /** Non-gated "Say:" card – the words Sunny asked the child to say, kept on screen to read while speaking. */
+  /** Non-gated "Say:" card – the words Sophia asked the child to say, kept on screen to read while speaking. */
   function showSayOrHide() {
     const card = $('#repeat-card');
     const say = state.lessonProgress.say;

@@ -1,4 +1,4 @@
-# Deploying Sunny on a VPS (server mode: Google sign-in + database)
+# Deploying Sophia on a VPS (server mode: Google sign-in + database)
 
 Tested target: Ubuntu 22.04/24.04 on a BDIX VPS. In server mode only people who sign in with Google can use
 the app, and each account's progress is stored in SQLite on the server.
@@ -16,7 +16,7 @@ A CPU-only VPS is slow for big models. If replies are too slow, choose **Cloud A
 
 ## 1. Google sign-in (one time)
 1. https://console.cloud.google.com → create a project → **APIs & Services → OAuth consent screen**:
-   External, app name "Sunny", support email, scopes `openid email profile`. Publish it (or add test users).
+   External, app name "Sophia", support email, scopes `openid email profile`. Publish it (or add test users).
 2. **Credentials → Create credentials → OAuth client ID → Web application**
    - Authorized JavaScript origin: `https://YOUR-DOMAIN`
    - Authorized redirect URI: `https://YOUR-DOMAIN/auth/google/callback`

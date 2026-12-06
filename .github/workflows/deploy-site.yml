@@ -1,5 +1,5 @@
 # Auto-deploy the Bangla explainer website (site/) to Cloudflare on every push to main that changes it.
-# Live: https://english-speaking-ai.rasel.me
+# Live: https://english-speaking-ai-app.porashona.bd
 #
 # One-time setup (GitHub → repo → Settings → Secrets and variables → Actions → New repository secret):
 #   CLOUDFLARE_API_TOKEN   – Cloudflare dashboard → My Profile → API Tokens → Create Token → template "Edit Cloudflare Workers"

@@ -14,7 +14,7 @@
  *
  * Session cookie: random 256-bit id, HttpOnly, SameSite=Lax, Secure when PUBLIC_URL is https, 30 days.
  * Who may sign in: any verified Google account, or only ALLOWED_EMAILS / ALLOWED_DOMAINS when set.
- * Admins (ADMIN_EMAILS) can open the setup screen and change Sunny's brain.
+ * Admins (ADMIN_EMAILS) can open the setup screen and change Sophia's brain.
  *
  * Env: AUTH_MODE, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, PUBLIC_URL (e.g. https://sunny.example.com),
  *      ADMIN_EMAILS, ALLOWED_EMAILS, ALLOWED_DOMAINS (comma-separated), SESSION_DAYS (30).

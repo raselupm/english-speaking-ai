@@ -1,4 +1,4 @@
-# /etc/caddy/Caddyfile – automatic HTTPS (Let's Encrypt) in front of Sunny.
+# /etc/caddy/Caddyfile – automatic HTTPS (Let's Encrypt) in front of Sophia.
 # Replace the domain; point its DNS A record at the VPS first.
 sunny.example.com {
 	encode gzip

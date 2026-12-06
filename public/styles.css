@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   Sunny – neon, kid-friendly, full-height theme (fills the window; never requests device full screen)
+   Sophia – neon, kid-friendly, full-height theme (fills the window; never requests device full screen)
    Palette: deep night background + glowing cyan / pink / lime / yellow.
    All glow colours are CSS variables – tweak the theme here.
    ═══════════════════════════════════════════════════════════════ */
@@ -341,7 +341,7 @@ h1 { font-size: clamp(2.4rem, 5.2vw, 4.2rem); line-height: 1.02; margin: 18px 0 
 @keyframes repeat-in { from { opacity: 0; transform: translateY(14px) scale(.96); } }
 @keyframes shake { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
 
-/* "Say:" variant – what Sunny asked the child to say (no check, cyan instead of the correction's yellow) */
+/* "Say:" variant – what Sophia asked the child to say (no check, cyan instead of the correction's yellow) */
 .repeat-card.say { background: linear-gradient(100deg, rgba(34,228,255,.16), rgba(155,92,255,.14)); border-color: var(--cyan); box-shadow: var(--glow-cyan); }
 .repeat-card.say .repeat-badge { background: var(--cyan); box-shadow: var(--glow-cyan); }
 .repeat-card.say .repeat-badge .icon { animation: none; }
