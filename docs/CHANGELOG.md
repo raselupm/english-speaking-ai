@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.14.0 – 2026-12-06 – first public release
+- GitHub repo is public: https://github.com/raselupm/english-speaking-ai
+- Website: "coming soon" removed – "Start online" buttons link to the live app (https://english-speaking-ai.porashona.bd),
+  install section has the real steps (git clone → `npm run setup` → `npm start`), GitHub link in CTA and footer.
+
 ## 0.13.3 – 2026-12-06
 - README rewritten: live links, features, home + server setup, configuration table, layout, privacy.
 - **`SETUP_LOCKED=1`** (server mode): the AI brain is fixed by env (`LLM_BACKEND`, `LLM_MODEL`, …); every `/api/setup/*`

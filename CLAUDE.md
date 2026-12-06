@@ -99,7 +99,7 @@ SVG only – **no emoji anywhere in the UI or spoken replies**. Files in `public
    `cd site && npx wrangler deploy` → **https://english-speaking-ai.rasel.me** (custom domain; also sunny-english.raselahmed7.workers.dev). Config `site/wrangler.jsonc` (assets = this
    folder; `.assetsignore` keeps the config private). Never run wrangler from the repo root – it would try to upload the app.
    **Auto-deploy**: `.github/workflows/deploy-site.yml` deploys `site/` on every push to `main` that touches `site/**`
-   (needs repo secrets `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID`). Install section says "শীঘ্রই আসছে" until release.
+   (needs repo secrets `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID`). Released (v0.14.0): install section has the git clone steps + "অনলাইনে শুরু করুন" links to the live app.
    SEO: canonical, Open Graph/Twitter (1200×630 `images/og-image.jpg`), JSON-LD, `robots.txt`, `sitemap.xml`. Font: Noto Serif Bengali.
    Screenshots in `site/images/` are real app captures. `site/_headers` sets security/cache headers.
 2. **App on a VPS – server mode** (`AUTH_MODE=google`, see `deploy/DEPLOY.md`, `deploy/env.example`):
