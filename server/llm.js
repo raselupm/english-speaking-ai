@@ -459,4 +459,4 @@ function stop() {
 }
 process.on('exit', stop);
 
-module.exports = { ask, start, status, stop, testProvider, startPull, pullStatus, ensureOllamaServing, installedModels, ollamaRunning };
+module.exports = { toMessages, ask, start, status, stop, testProvider, startPull, pullStatus, ensureOllamaServing, installedModels, ollamaRunning };

@@ -1,0 +1,177 @@
+/* Lesson stage, in motion-brew's neutral palette (zinc). Light by default; `.dark` (set from the system theme in
+   lib/theme.js) switches the tokens. Class names are the ones the stage components use. Layout is Tailwind in the TSX. */
+.stage {
+  --fg: #18181b;            /* zinc-900 */
+  --fg-soft: #52525b;       /* zinc-600 */
+  --fg-dim: #71717a;        /* zinc-500 */
+  --line: #d4d4d8;          /* zinc-300 */
+  --surface: rgba(255, 255, 255, 0.7);
+  --accent: #18181b;
+  --accent-ink: #ffffff;
+  --radius: 26px;
+  --mic-level: 0;
+}
+.dark .stage, .stage.dark {
+  --fg: #fafafa; --fg-soft: #a1a1aa; --fg-dim: #71717a; --line: #3f3f46;
+  --surface: rgba(24, 24, 27, 0.7); --accent: #fafafa; --accent-ink: #18181b;
+}
+.stage .icon { width: 1em; height: 1em; flex: none; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes float { 50% { transform: translateY(-8px); } }
+@keyframes pop { 40% { transform: scale(1.2); } }
+@keyframes shimmer { to { background-position: -200% 0; } }
+
+/* Phase pill in the header */
+.phase-pill { padding: 6px 14px; border-radius: 999px; font-weight: 600; font-size: .9rem; border: 1px solid var(--line); color: var(--fg-soft); transition: all .25s; }
+.phase-pill[data-phase="listening"], .phase-pill[data-phase="challenge"],
+.phase-pill[data-phase="thinking"], .phase-pill[data-phase="speaking"], .phase-pill[data-phase="done"] {
+  background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+/* ───────── Orb (the one colourful element, Siri-style): swirling colour blobs in a glossy sphere ───────── */
+.orb-wrap { position: relative; flex: 1; min-height: 240px; border-radius: var(--radius); overflow: hidden;
+  border: 1px solid var(--line); background: var(--surface); transition: border-color .3s; }
+.stage[data-phase="listening"] .orb-wrap, .stage[data-phase="challenge"] .orb-wrap { border-color: var(--fg-dim); }
+.orb { position: absolute; inset: 0; pointer-events: none; --orb-size: min(60%, 48vmin, 480px); --halo: rgba(34,228,255,.35); }
+.orb-halo { position: absolute; left: 50%; top: 50%; width: calc(var(--orb-size) * 1.6); aspect-ratio: 1; border-radius: 50%;
+  translate: -50% -50%; background: radial-gradient(circle closest-side, var(--halo) 0%, color-mix(in srgb, var(--halo) 55%, transparent) 38%, color-mix(in srgb, var(--halo) 18%, transparent) 64%, transparent 100%);
+  filter: blur(18px); opacity: .9; transition: background .4s, opacity .4s; }
+.orb-body { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: var(--orb-size); aspect-ratio: 1; border-radius: 50%;
+  overflow: hidden; isolation: isolate; background: radial-gradient(circle at 50% 50%, #2a1f78, #0b0726 75%);
+  box-shadow:
+    0 18px 50px -12px rgba(34,228,255,.45),
+    0 6px 90px -10px rgba(255,63,210,.35),
+    inset 0 0 0 1px rgba(255,255,255,.14),
+    inset 0 -18px 40px -10px rgba(0,0,0,.55),
+    inset 0 14px 30px -12px rgba(255,255,255,.12);
+  animation: orb-breathe 4s ease-in-out infinite; }
+.orb-blobs { position: absolute; inset: -12%; filter: blur(22px); animation: orb-spin 14s linear infinite; }
+.orb-blob { position: absolute; display: block; width: 64%; height: 64%; border-radius: 50%; opacity: .9; }
+.orb-blob.b1 { left: -6%; top: 14%; background: radial-gradient(circle, #22e4ff, transparent 70%); }
+.orb-blob.b2 { right: -8%; top: -4%; background: radial-gradient(circle, #ff3fd2, transparent 70%); }
+.orb-blob.b3 { right: 2%; bottom: -10%; background: radial-gradient(circle, #9dff3a, transparent 70%); }
+.orb-blob.b4 { left: 12%; bottom: -6%; background: radial-gradient(circle, #9b5cff, transparent 70%); }
+.orb-shine { position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(ellipse 60% 45% at 34% 22%, rgba(255,255,255,.42), rgba(255,255,255,.08) 55%, rgba(255,255,255,0) 75%); }
+@keyframes orb-spin { to { rotate: 360deg; } }
+@keyframes orb-breathe { 50% { scale: 1.03; } }
+@keyframes orb-talk { from { scale: .97; } to { scale: 1.07; } }
+.stage[data-phase="thinking"] .orb { --halo: rgba(34,228,255,.5); }
+.stage[data-phase="thinking"] .orb-blobs { animation-duration: 3s; }
+.stage[data-phase="thinking"] .orb-body { animation-duration: 1.6s; }
+.stage[data-phase="listening"] .orb, .stage[data-phase="challenge"] .orb { --halo: rgba(157,255,58,.45); }
+.stage[data-phase="listening"] .orb-blobs, .stage[data-phase="challenge"] .orb-blobs { animation-duration: 5s; opacity: calc(.55 + var(--mic-level) * .45); }
+.stage[data-phase="listening"] .orb-body, .stage[data-phase="challenge"] .orb-body { animation: none; scale: calc(.94 + var(--mic-level) * .5); transition: scale .09s linear; }
+.stage[data-phase="speaking"] .orb { --halo: rgba(255,63,210,.5); }
+.stage[data-phase="speaking"] .orb-blobs { animation-duration: 6s; }
+.stage[data-phase="speaking"] .orb-body { animation: orb-talk .42s ease-in-out infinite alternate; }
+.stage[data-phase="done"] .orb { --halo: rgba(255,226,63,.45); }
+
+/* ───────── Captions: karaoke wipe in the foreground colour ───────── */
+.captions { border-radius: var(--radius); padding: 18px 24px 14px; text-align: center; background: var(--surface);
+  border: 1px solid var(--line); backdrop-filter: blur(10px); }
+.ai-caption { --lh: 1.7em; margin: 0; height: var(--lh); overflow: hidden; font-size: clamp(1.45rem, 3vw, 2.4rem); font-weight: 700; position: relative;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 3%, #000 97%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 3%, #000 97%, transparent 100%); }
+.ai-caption .track { line-height: var(--lh); transition: transform .5s cubic-bezier(.2, .85, .25, 1.15); }
+.ai-caption .track.line-in { animation: line-in .45s ease-out; }
+@keyframes line-in { from { opacity: 0; filter: blur(4px); } to { opacity: 1; filter: none; } }
+.ai-caption .w { display: inline-block; position: relative; padding: 0 .05em; color: transparent;
+  background-image: linear-gradient(var(--fg), var(--fg)), linear-gradient(var(--fg-dim), var(--fg-dim));
+  background-repeat: no-repeat; background-size: 0% 100%, 100% 100%; -webkit-background-clip: text; background-clip: text; }
+.ai-caption .w.current { animation: wipe var(--dur, 300ms) linear forwards; }
+.ai-caption .w.spoken { background-size: 100% 100%, 100% 100%; }
+@keyframes wipe { to { background-size: 100% 100%, 100% 100%; } }
+.ai-caption.thinking .thinking-text { color: var(--fg-soft); }
+.child-caption { margin: 8px 0 0; font-size: 1.1rem; color: var(--fg-soft); min-height: 1.4em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.child-caption .label { font-weight: 700; color: var(--fg); margin-right: 6px; }
+.child-caption.interim { font-style: italic; opacity: .8; }
+.confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 30; }
+.confetti i { position: absolute; top: -14px; width: 8px; height: 12px; border-radius: 2px; animation: fall linear forwards; }
+@keyframes fall { to { transform: translateY(105vh) rotate(720deg); opacity: .9; } }
+
+/* ───────── "Your turn! Say it" (correction) and "Say:" cards ───────── */
+.repeat-card { display: flex; align-items: center; gap: 16px; padding: 14px 20px; border-radius: var(--radius);
+  background: var(--surface); border: 1px solid var(--line); animation: repeat-in .5s cubic-bezier(.3,1.5,.5,1); }
+.repeat-badge { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; flex: none; background: var(--accent); color: var(--accent-ink); }
+.repeat-badge .icon { width: 28px; height: 28px; }
+.repeat-card:not(.success):not(.say) .repeat-badge .icon { animation: spin 2.4s linear infinite; }
+.repeat-body { flex: 1; min-width: 0; }
+.repeat-label { margin: 0; font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--fg-soft); }
+.repeat-text { margin: 2px 0 0; font-size: clamp(1.25rem, 2.4vw, 1.8rem); font-weight: 700; color: var(--fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.repeat-tries { display: flex; gap: 6px; }
+.repeat-tries i { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--fg-dim); }
+.repeat-tries i.used { background: var(--fg-dim); }
+.repeat-card.retry { animation: shake .45s ease; }
+.repeat-card.success .repeat-badge { background: var(--fg); }
+.repeat-card.say .repeat-badge .icon { animation: none; }
+@keyframes repeat-in { from { opacity: 0; transform: translateY(14px) scale(.96); } }
+@keyframes shake { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
+
+/* ───────── Day finished ───────── */
+.finish-card { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 10px; text-align: center; padding: 24px; background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(4px); animation: finish-in .6s cubic-bezier(.3,1.4,.5,1); }
+.finish-badge { width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; color: var(--accent-ink);
+  background: var(--accent); animation: float 3s ease-in-out infinite; }
+.finish-badge .icon { width: 54px; height: 54px; }
+.finish-title { margin: 6px 0 0; font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; color: var(--fg); }
+.finish-sub { margin: 0 0 8px; font-size: 1.2rem; color: var(--fg-soft); }
+.finish-actions { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; justify-content: center; }
+.finish-actions .icon { width: 1.1em; height: 1.1em; }
+@keyframes finish-in { from { opacity: 0; transform: scale(.92); } }
+
+/* ───────── Timed talk HUD ───────── */
+.talk-hud { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); width: min(640px, 92%); z-index: 4;
+  padding: 16px 22px; border-radius: 22px; text-align: center; background: var(--surface); backdrop-filter: blur(8px);
+  border: 1px solid var(--line); animation: repeat-in .4s ease; }
+.talk-label { margin: 0; display: inline-flex; gap: 8px; align-items: center; font-size: .8rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--fg-soft); }
+.talk-prompt { margin: 4px 0 6px; font-size: 1.05rem; font-weight: 600; color: var(--fg); }
+.talk-clock { font-size: clamp(2.2rem, 5vw, 3.2rem); font-weight: 700; line-height: 1; color: var(--fg); }
+.talk-of { font-size: .45em; color: var(--fg-soft); margin-left: 6px; }
+.talk-bar-wrap { margin: 10px 0 8px; }
+.talk-hud.reached { border-color: var(--fg); }
+.talk-live { margin: 0; min-height: 1.3em; color: var(--fg-soft); font-style: italic; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ───────── Chips and lesson panel ───────── */
+.stage .chip { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--fg-soft); font-weight: 600; font-size: .95rem; transition: all .3s; }
+.stage .chip.used { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.stage .chip.pop { animation: pop .6s ease; }
+.stage .lesson-panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); backdrop-filter: blur(14px); }
+.stage .lesson-panel .bar { height: 8px; margin: 12px 0 4px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.stage .lesson-panel .bar-fill { height: 100%; border-radius: inherit; background: var(--accent); transition: width .6s ease; }
+.stage .lesson-panel .panel-h { margin: 18px 0 10px; font-size: 1rem; display: flex; justify-content: space-between; align-items: center; font-weight: 700; color: var(--fg); }
+.stage .lesson-panel .panel-h .title { display: inline-flex; align-items: center; gap: 8px; }
+.stage .lesson-panel .panel-h .title .icon { width: 20px; height: 20px; color: var(--fg-soft); }
+.stage .lesson-panel .panel-h .count { display: inline-flex; align-items: center; gap: 4px; color: var(--fg-soft); }
+.stage .lesson-panel .panel-h .count .icon { width: 18px; height: 18px; }
+.stage .lesson-panel .day-kicker { margin: 0; font-size: .76rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--fg-soft); }
+.stage .lesson-panel .day-kicker .icon { width: 1.1em; height: 1.1em; }
+.stage .lesson-panel .challenges, .stage .lesson-panel .patterns { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.stage .lesson-panel .challenges li, .stage .lesson-panel .patterns li { display: flex; gap: 10px; align-items: flex-start; padding: 9px 11px; border-radius: 14px; font-size: .92rem; border: 1px solid var(--line); color: var(--fg); }
+.stage .lesson-panel .challenges li .icon { width: 20px; height: 20px; color: var(--fg-soft); margin-top: 1px; }
+.stage .lesson-panel .challenges li b { margin-right: 4px; }
+.stage .lesson-panel .challenges li.running { border-color: var(--fg); }
+.stage .lesson-panel .challenges li.done .icon { color: var(--fg); }
+.stage .lesson-panel .patterns li { font-weight: 600; }
+.stage .lesson-panel .lesson-done { margin: 12px 0 4px; text-align: center; padding: 14px; border-radius: 18px; border: 1px solid var(--line); }
+.stage .lesson-panel .done-title { margin: 0 0 10px; font-weight: 700; font-size: 1.3rem; color: var(--fg); display: flex; align-items: center; justify-content: center; gap: 8px; }
+.stage .lesson-panel .done-title .icon { width: 26px; height: 26px; }
+.stage .lesson-panel .grammar { margin-top: 4px; padding: 2px 12px 10px; border-radius: 16px; border: 1px solid var(--line); }
+.stage .lesson-panel .grammar p { margin: 0 0 6px; color: var(--fg-soft); font-size: .95rem; }
+.stage .lesson-panel .examples, .stage .lesson-panel .convo { margin: 0; padding-left: 18px; color: var(--fg-soft); font-size: .92rem; display: grid; gap: 4px; }
+.stage .lesson-panel .phrase p { margin: 0; font-size: 1.1rem; font-weight: 600; color: var(--fg); }
+.stage .lesson-panel .more { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px; }
+.stage .lesson-panel .more summary { cursor: pointer; font-weight: 600; color: var(--fg-soft); }
+.stage .lesson-panel .more[open] summary { color: var(--fg); margin-bottom: 8px; }
+
+@media (max-width: 900px) {
+  .orb-wrap { min-height: 42vh; }
+}
+@media (max-height: 760px) and (min-width: 901px) {
+  .captions { min-height: 96px; padding: 12px 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage .orb-body, .stage .orb-blobs, .stage .orb-halo, .stage .repeat-card, .stage .repeat-badge, .stage .repeat-badge .icon,
+  .stage .ai-caption .w, .stage .ai-caption .track, .stage .finish-card, .stage .finish-badge, .stage .talk-hud, .stage .chip.pop {
+    animation: none !important; }
+  .stage .orb-body, .stage .orb-blobs { scale: 1 !important; rotate: 0deg !important; }
+}

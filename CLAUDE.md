@@ -5,18 +5,18 @@ Guidance for Claude (and humans) working on this repo. Read this first, then `do
 ## What this is
 A voice-first English speaking tutor for children aged **4–16** that follows a **30-day curriculum**.
 The child picks their age, sees their 30-day plan, picks a day, allows the microphone and talks.
-"Sophia" – a **realistic 3D avatar** with a **natural neural voice** and exact lip-sync – teaches that day's
+"Sophia" – a **Siri-style voice orb** (animated, reacts to the mic and to her speech) with a **natural neural voice** and word-by-word captions – teaches that day's
 vocabulary and "how to say it" sentence patterns, shows word-by-word captions, and marks the day done
 when the child has said enough target words. Progress is saved **only on the child's device** (localStorage);
 "Start over" wipes it. No external DB, no accounts.
 
 The AI brain is a **local open model (gemma3:4b via Ollama)** running on this PC – no cloud AI, no API key, no subscription.
-Voice (Kokoro) and avatar run locally too. (The Claude Code CLI can still be used as an optional backend.)
+Voice (Kokoro) runs locally too. (The Claude Code CLI can still be used as an optional backend.)
 
 ## Run
 **URL: https://english-speaking-ai.test** (Laravel Herd trusted HTTPS → proxies to Node on :3000).
 ```bash
-npm run setup        # first time: npm install + download avatar & voices (scripts/fetch-assets.sh)
+npm run setup        # first time: npm install + download voices (scripts/fetch-assets.sh)
 npm start            # Node server on 127.0.0.1:3000 (also starts the HeadTTS voice process on :8882)
 npm run dev          # same, auto-restart on server file changes
 npm run herd:setup   # one-time: create the Herd HTTPS proxy (already done on the dev PC)
@@ -27,7 +27,7 @@ Requires Node ≥ 20, `claude` on PATH and signed in, and **Chrome or Edge** (Br
 Web Speech recognition → typing only). HTTPS matters: microphones only work on https or localhost.
 `PhpstormProjects/` is Herd-parked, so without the proxy Herd would serve this dir as a PHP site.
 
-URL switches for debugging: `?avatar=2d` (SVG face), `?kid=off` (adult avatar), `?voice=browser` (robotic browser voice),
+URL switches for debugging: `?voice=browser` (robotic browser voice),
 `?kokoro=af_bella` (other Kokoro voice in `tts/voices/`), `?captions=neon|rainbow|bubble|bounce|zoom|wave`,
 `?preview=1` (all days open, nothing saved), `?debug=1` (`window.sunnySay(text[, seconds])` – during a timed talk it ends the talk).
 
@@ -46,14 +46,16 @@ Env vars: `PORT` (3000), `HOST` (127.0.0.1), `CLAUDE_BIN`, `CLAUDE_MODEL`, `CLAU
 | `server/repeat.js` | Repeat-after-correction matching (`matchRepeat`, `sanitizeTarget`) |
 | `server/offline.js` | Lesson greetings, completion line, offline fallback replies |
 | `server/logger.js` | JSONL logger → `logs/` |
-| `public/js/app.js` | Main flow: age → plan → lesson → listen → chat → speak; progress updates |
-| `public/js/avatar3d.mjs` | TalkingHead wrapper (3D avatar, Kokoro playback, lip-sync, celebrate) |
-| `public/js/kid.mjs` | Reshapes the adult 3D avatar into a 9-year-old at load (face warp + bone scales) |
-| `public/js/progress.js` | On-device progress store (localStorage `sunny.progress.v1`) |
-| `public/icons/*.svg` | UI icons (see docs/ICONS.md) |
-| `public/js/face.js` | 2D SVG fallback face (also the landing mascot) |
-| `public/js/clientlog.js` | Batches browser events to `/api/log` |
-| `public/avatars/mpfb.glb` | 3D avatar (CC0). `tts/voices/*.bin` Kokoro voices. Both git-ignored; `npm run assets` |
+| `client/src/App.jsx` | App shell: landing → stage / setup; first-run opens setup automatically |
+| `client/src/screens/Landing.jsx` | Age (RollingStepper) → 30-day plan (RoadmapCard, DayTile) → Start (asks for the mic) |
+| `client/src/screens/Stage.jsx` + `client/src/stage/*` | Lesson stage: `lessonEngine.js` (the old app.js flow), speech, TTS player, captions, cards |
+| `client/src/components/Orb.jsx` | The listening orb (the one custom visual; everything else is motion-brew) |
+| `client/src/screens/Setup.jsx` + `client/src/setup/*` | First-run AI-brain setup |
+| `client/src/login/Login.jsx` | Google sign-in page (`client/login.html`) |
+| `client/src/lib/progress.js` | On-device progress store (localStorage `sunny.progress.v1`) |
+| `client/src/lib/clog.js`, `api.js` | Browser event logger → `/api/log`; JSON fetch helper |
+| `client/src/styles.css` | Tailwind v4 theme: palette tokens, Fredoka font |
+| `tts/voices/*.bin` | Kokoro voices (git-ignored; `npm run assets`) |
 
 ## Curriculum rules (server/curriculum.js, curriculum/*.json – full format in docs/CURRICULUM.md)
 - **Speaking challenges** (`talk` timed / `questions` / `roleplay`) are part of every day and are checked by the server;
@@ -69,7 +71,7 @@ Env vars: `PORT` (3000), `HOST` (127.0.0.1), `CLAUDE_BIN`, `CLAUDE_MODEL`, `CLAU
 - **When a day completes, Sophia asks no more questions.** The server builds the reply itself (completion line +
   "Next up is Day N… press Next day") – if completion is known from words+turns it doesn't call Claude at all; if Claude's
   `[[LESSON_COMPLETE]]` finished it, Claude's reply is replaced. The browser stops listening, sets phase `done` and shows the
-  "Go to Day N" card over the avatar. Anything the child says/types afterwards (`dayFinished: true`) gets a fixed nudge
+  "Go to Day N" card over the orb. Anything the child says/types afterwards (`dayFinished: true`) gets a fixed nudge
   to the next day (`finishedNudge`), never a new question. Practising an already-completed day again is still a normal chat.
 - Days unlock in order (≤ highest completed + 1). Completed days can be practised again.
 - The browser owns progress and sends `{ day, wordsUsed, turns, complete }` each turn; the server is stateless.
@@ -92,8 +94,8 @@ Env vars: `PORT` (3000), `HOST` (127.0.0.1), `CLAUDE_BIN`, `CLAUDE_MODEL`, `CLAU
   caption scrolls away, the card doesn't. Corrections use the yellow gated `[[REPEAT: …]]` card instead (REPEAT wins).
 
 ## Icons
-SVG only – **no emoji anywhere in the UI or spoken replies**. Files in `public/icons/` (copies + catalogue in
-`docs/icons/` and `docs/ICONS.md`). Use `<span class="icon i-name"></span>`; icons are CSS masks in `currentColor`.
+SVG only – **no emoji anywhere in the UI or spoken replies**. Icons come from `lucide-react` (SVG components, already a
+motion-brew dependency). The old `public/icons/` set was removed with the old app.
 
 ## Two deployments
 1. **Explainer website** (Bangla, static) in `site/` → Cloudflare (Workers static assets – Cloudflare's successor to Pages):
@@ -106,13 +108,13 @@ SVG only – **no emoji anywhere in the UI or spoken replies**. Files in `public
 2. **App on a VPS – server mode** (`AUTH_MODE=google`, see `deploy/DEPLOY.md`, `deploy/env.example`):
    - Google sign-in (`server/auth.js`, OAuth code flow, no libraries); everything except `/login.html` needs a session.
    - SQLite via built-in `node:sqlite` (`server/db.js`, Node ≥ 22.5): users, sessions, progress (same JSON as localStorage).
-   - `public/js/progress.js` syncs to `/api/progress` when signed in (per-user localStorage cache); `SunnyProgress.ready`.
+   - `client/src/lib/progress.js` syncs to `/api/progress` when signed in (per-user localStorage cache); `progressReady`.
    - Only `ADMIN_EMAILS` can use `/api/setup/*` (the setup screen); writes need JSON + same Origin (CSRF guard).
    - `SETUP_LOCKED=1` + `LLM_BACKEND`/`LLM_MODEL` in env: brain fixed, setup screen + `/api/setup/*` off for everyone.
    - Live: https://english-speaking-ai.porashona.bd (HostOmega VPS, locked to ollama gemma3:4b).
    - Logs carry `userId` (never email). Home mode (no AUTH_MODE) is unchanged: no login, browser-only progress.
 
-## First-run setup screen (public/js/setup.js, server/system.js, server/settings.js)
+## First-run setup screen (client/src/screens/Setup.jsx, server/system.js, server/settings.js)
 - Shown automatically until a brain is chosen (no `config/settings.json`), or any time with `?setup=1`;
   "Change AI brain" on the landing page reopens it.
 - Step 1 checks the computer (OS, CPU, RAM, GPU/VRAM, Apple Silicon, free disk, Ollama, assistant CLIs) and recommends:
@@ -146,19 +148,14 @@ SVG only – **no emoji anywhere in the UI or spoken replies**. Files in `public
 - Service latency is spiky (7 s / 86 s / 7 s seen) → 14 s timeout × 2 attempts, then offline fallback.
 - Detect `[[LESSON_COMPLETE]]` **before** `cleanForSpeech` (which strips `_`).
 
-## Voice + avatar rules
+## Voice + orb rules
 - HeadTTS runs as a child process; its `transformersModule` is an **absolute path** (a stray nested
   `node_modules/@huggingface/transformers` dir broke module resolution once). Model cache: `node_modules/@huggingface/transformers/.cache`.
 - The browser streams replies sentence by sentence (`splitForStreaming` → `/api/tts` per part) so Sophia starts talking sooner.
-- The playback AudioContext is created inside the Start click (autoplay rules) and passed to TalkingHead.
-- Fallback ladder: Kokoro+3D → Kokoro+2D face (no WebGL) → browser speechSynthesis (TTS down twice).
-- **Kid avatar** (owner request, `public/js/kid.mjs`, `KID` constants): in TalkingHead's `onpreprocess` hook the
-  head meshes are warped in bind pose (cranium, lid opening, nose, lower face, cheeks – eyeball mesh never moved: the
-  eye bones pivot on it) and Spine/Neck/Head bones get scales (child body, near-adult head, short neck). `?kid=off`.
-  Check changes with headless renders (front, side, jaw open, eye contact).
-- Camera: `cameraView 'head'`, `cameraDistance 0.4`, `cameraY 0.35` – tuned so face+shoulders fill the frame.
+- The playback AudioContext is created inside the Start click (autoplay rules) and passed to the Web Audio player.
+- Fallback ladder: Kokoro (Web Audio + orb) → browser speechSynthesis (TTS down twice).
 
-## Design (public/styles.css)
+## Design (client/src/styles.css)
 - Neon, kid-friendly, full window height. Colours are CSS variables at the top (`--cyan --pink --lime --yellow --purple`,
   glow presets `--glow-*`). `--ok/--warn/--err` are aliases used by app.js.
 - Glow meaning is consistent: **lime = listening / done / words said**, **pink = Sophia speaking / current day**,
@@ -181,14 +178,15 @@ SVG only – **no emoji anywhere in the UI or spoken replies**. Files in `public
 ## Logging – log everything
 - `logs/server-*.jsonl` – startup, every HTTP request (+ms), bridge/TTS status & latency, lesson completions, errors.
 - `logs/chat-*.jsonl` – every turn: sessionId, age, profile, day, role, text, newWords, source, latency, justCompleted.
-- `logs/client-*.jsonl` – browser: capabilities, age/day picked, mic permission, avatar load/fallback, words learned,
+- `logs/client-*.jsonl` – browser: capabilities, age/day picked, mic permission, words learned,
   lesson completed, progress reset, what was said/heard, speech errors, watchdogs, JS errors.
 - New features **must** log key events: server `log.info/warn/error(event, data)`, browser `clog(event, data)`. snake_case names.
 - `grep <sessionId> logs/*.jsonl` reconstructs a whole lesson.
 
 ## Conventions
-- Minimal dependencies; current ones: `@met4citizen/headtts`, `@met4citizen/talkinghead`, `three`, `@fontsource-variable/fredoka`. Record new ones in docs/DECISIONS.md.
-- Plain JS (CommonJS server, classic scripts + one ES module in the browser via importmap), no build step.
+- Minimal dependencies; current ones: `@met4citizen/headtts`, `@fontsource-variable/fredoka`. Record new ones in docs/DECISIONS.md.
+- Server: plain Node (CommonJS, no framework). Browser app: React 19 + Vite + Tailwind CSS v4 in `client/` (`npm run build` → `client/dist`, which `npm start` serves; `prestart` builds it).
+- **UI rule (owner decision, 2026-12-07): every visible UI piece is a motion-brew component** (`motion-brew/<name>`, MCP at https://motion-brew.com/mcp). The one exception is the listening orb. Look up props in `node_modules/motion-brew/dist/components/<name>/<name>.d.ts`.
 - Child-facing text: short, warm, simple. Never shame. No emoji in spoken replies.
 - No browser `alert/confirm/prompt` (use inline confirms – see "Start over").
 - After each change: update `docs/CHANGELOG.md`; record non-obvious choices in `docs/DECISIONS.md`.

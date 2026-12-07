@@ -3,9 +3,7 @@
 /**
  * Zero-framework HTTP server.
  *
- *   GET  /                   static files from /public
- *   GET  /vendor/three/*     three.js (node_modules/three)
- *   GET  /vendor/talkinghead/*  TalkingHead modules (3D avatar + lip-sync)
+  *   GET  /                   static files from client/dist (built React app: npm run build)
  *   GET  /api/health         server + Claude bridge + TTS status
  *   GET  /api/profiles       age profiles
  *   GET  /api/curriculum?age=N   30-day plan for that age band
@@ -26,6 +24,8 @@ const crypto = require('crypto');
 
 const { log, LOG_DIR } = require('./logger');
 const { PROFILES, profileForAge, buildSystemPrompt } = require('./profiles');
+const bridge = require('./bridge'); // parseReply: the same reply rules for every brain
+const brainMod = require('./brain'); // per-request brain choice (hosted / key / local)
 const llm = require('./llm'); // tutor brain: chosen in the setup screen (server/llm.js)
 const settings = require('./settings');
 const auth = require('./auth'); // Google sign-in in server mode (AUTH_MODE=google)
@@ -46,12 +46,11 @@ const SETUP_LOCKED = /^(1|true|yes)$/i.test(process.env.SETUP_LOCKED || '');
 
 // URL prefix → directory. Longest prefix first.
 const STATIC_ROOTS = [
-  { prefix: '/vendor/talkinghead/', dir: path.join(ROOT, 'node_modules', '@met4citizen', 'talkinghead', 'modules'), cache: true },
-  { prefix: '/vendor/three/', dir: path.join(ROOT, 'node_modules', 'three'), cache: true },
   // Fredoka (Google Font, OFL) self-hosted via Fontsource: no requests to Google from children's browsers.
   { prefix: '/vendor/fredoka/', dir: path.join(ROOT, 'node_modules', '@fontsource-variable', 'fredoka'), cache: true },
-  { prefix: '/avatars/', dir: path.join(ROOT, 'public', 'avatars'), cache: true },
-  { prefix: '/', dir: path.join(ROOT, 'public'), cache: false },
+  // The React app (built by `npm run build` into client/dist). Hashed files under /assets are cached for a week.
+  { prefix: '/assets/', dir: path.join(ROOT, 'client', 'dist', 'assets'), cache: true },
+  { prefix: '/', dir: path.join(ROOT, 'client', 'dist'), cache: false },
 ];
 
 const MIME = {
@@ -177,11 +176,39 @@ function challengeInfo(c, index, total) {
   return { index, total, kind: c.kind, prompt: c.prompt, seconds: c.seconds, count: c.count, turns: c.turns, role: c.role };
 }
 
+/** Brain screen "Test": one short reply from the user's own key. Nothing is saved here. The key is never echoed. */
+async function handleBrainTest(req, res, reqId) {
+  const body = await readJson(req);
+  let choice;
+  try {
+    choice = brainMod.parse({ brain: body.brain }, { serverMode: auth.ENABLED });
+  } catch (err) {
+    return sendJson(res, 400, { error: err.code || 'brain_invalid' });
+  }
+  if (choice.mode !== 'key') return sendJson(res, 400, { error: 'brain_invalid' });
+  const label = brainMod.publicLabel(choice);
+  try {
+    const r = await llm.testProvider(brainMod.configFor(choice));
+    log.info('brain_test_ok', { reqId, label, ms: r.ms });
+    sendJson(res, 200, { ok: true, reply: r.reply, ms: r.ms });
+  } catch (err) {
+    const message = String(err.message || '').split(choice.apiKey).join('•••').slice(0, 300);
+    log.warn('brain_test_failed', { reqId, label, code: err.code, message });
+    sendJson(res, 200, { ok: false, error: message || 'The service did not answer.' });
+  }
+}
+
 async function handleChat(req, res, reqId) {
   const started = Date.now();
   const body = await readJson(req);
   const v = validateBase(body);
   if (v.error) return sendJson(res, 400, { error: v.error });
+  let brainChoice;
+  try {
+    brainChoice = brainMod.parse(body, { serverMode: auth.ENABLED });
+  } catch (err) {
+    return sendJson(res, 400, { error: err.code || 'brain_invalid' });
+  }
 
   const isTalkResult = Boolean(body.challengeTalk);
   const text = String(body.text || '').trim().slice(0, isTalkResult ? MAX_CHALLENGE_TEXT : MAX_TEXT);
@@ -316,21 +343,33 @@ async function handleChat(req, res, reqId) {
 
   let reply;
   let source = 'claude';
+  const MAX_LOCAL_REPLY = 6000;
   let bridgeMs = null;
   let modelSaysDone = false;
   let modelStartsChallenge = false;
   let sayTarget = null; // words Sophia asked the child to say – stays on screen until they answer
+  const systemPrompt = buildSystemPrompt(
+    v.profile, v.age,
+    lesson ? { lesson, wordsUsed, turns, complete: alreadyComplete, challengesDone } : null,
+    repeatCtx, promptChallenge
+  );
+  const askText = isTalkResult ? `(speaking challenge, ${challengeResult.seconds} seconds) ${text || '(said nothing)'}` : text;
   try {
-    const result = await llm.ask({
-      systemPrompt: buildSystemPrompt(
-        v.profile, v.age,
-        lesson ? { lesson, wordsUsed, turns, complete: alreadyComplete, challengesDone } : null,
-        repeatCtx, promptChallenge
-      ),
-      history,
-      text: isTalkResult ? `(speaking challenge, ${challengeResult.seconds} seconds) ${text || '(said nothing)'}` : text,
-      requestId: reqId,
-    });
+    let result;
+    if (brainChoice.mode === 'local') {
+      // Phase C: the model runs on the user's computer. First call: hand the prompt to the browser. Second call (the
+      // browser repeats the same request with localReply): apply the same reply rules as any other brain.
+      if (typeof body.localReply !== 'string') {
+        return sendJson(res, 200, { relay: true, messages: llm.toMessages(systemPrompt, history, askText) });
+      }
+      const raw = body.localReply.slice(0, MAX_LOCAL_REPLY);
+      if (!raw.trim()) return sendJson(res, 502, { error: 'local_empty' });
+      result = { ...bridge.parseReply(raw), ms: 0 };
+      source = 'local';
+    } else {
+      result = await llm.ask({ systemPrompt, history, text: askText, requestId: reqId },
+        brainChoice.mode === 'key' ? brainMod.configFor(brainChoice) : undefined); // undefined → the server's own brain
+    }
     reply = result.reply;
     modelSaysDone = result.lessonDone;
     modelStartsChallenge = result.challengeStart;
@@ -441,9 +480,9 @@ async function handleClientLog(req, res) {
 
 async function handleMe(req, res) {
   const user = auth.getUser(req);
-  if (!auth.ENABLED) return sendJson(res, 200, { authEnabled: false, setupLocked: SETUP_LOCKED, user: { name: 'Local', isAdmin: true } });
+  if (!auth.ENABLED) return sendJson(res, 200, { authEnabled: false, setupLocked: SETUP_LOCKED, hostedModel: brainMod.describeHosted(), user: { name: 'Local', isAdmin: true } });
   if (!user) return sendJson(res, 401, { authEnabled: true, user: null });
-  sendJson(res, 200, { authEnabled: true, setupLocked: SETUP_LOCKED, user: { name: user.name, email: user.email, picture: user.picture, isAdmin: user.isAdmin } });
+  sendJson(res, 200, { authEnabled: true, setupLocked: SETUP_LOCKED, hostedModel: brainMod.describeHosted(), user: { name: user.name, email: user.email, picture: user.picture, isAdmin: user.isAdmin } });
 }
 
 const MAX_PROGRESS_BYTES = 256 * 1024;
@@ -584,6 +623,7 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'GET' && pathname === '/api/setup/pull') return sendJson(res, 200, { pull: llm.pullStatus() });
     if (req.method === 'POST' && pathname === '/api/start') return await handleStart(req, res, reqId);
     if (req.method === 'POST' && pathname === '/api/chat') return await handleChat(req, res, reqId);
+    if (req.method === 'POST' && pathname === '/api/brain/test') return await handleBrainTest(req, res, reqId);
     if (req.method === 'POST' && pathname === '/api/tts') return await handleTts(req, res, reqId);
     if (req.method === 'POST' && pathname === '/api/log') return await handleClientLog(req, res);
     if (req.method === 'GET' || req.method === 'HEAD') return serveStatic(req, res, reqId);

@@ -9,12 +9,15 @@
   },
   "scripts": {
     "start": "node --disable-warning=ExperimentalWarning server/index.js",
+    "build": "vite build",
+    "build:site": "vite build --config site-src/vite.config.js",
+    "dev:client": "vite",
     "dev": "node --disable-warning=ExperimentalWarning --watch server/index.js",
     "test": "node --disable-warning=ExperimentalWarning --test \"test/**/*.test.js\"",
     "logs": "tail -f logs/*.jsonl",
     "herd:setup": "herd proxy english-speaking-ai http://127.0.0.1:3000 --secure",
     "herd:remove": "herd unproxy english-speaking-ai",
-    "setup": "npm install && bash scripts/fetch-assets.sh && bash scripts/setup-llm.sh",
+    "setup": "npm install && bash scripts/fetch-assets.sh && bash scripts/setup-llm.sh && npm run build",
     "assets": "bash scripts/fetch-assets.sh",
     "setup:llm": "bash scripts/setup-llm.sh",
     "start:claude": "LLM_BACKEND=claude node server/index.js"
@@ -22,8 +25,21 @@
   "license": "UNLICENSED",
   "dependencies": {
     "@fontsource-variable/fredoka": "^5.3.0",
+    "@gsap/react": "^2.1.2",
     "@met4citizen/headtts": "^1.4.0",
-    "@met4citizen/talkinghead": "^1.8.2",
-    "three": "^0.187.0"
+    "clsx": "^2.1.1",
+    "gsap": "^3.15.1",
+    "lucide-react": "^1.88.0",
+    "motion": "^15.0.1",
+    "motion-brew": "^0.1.10",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "tailwind-merge": "^3.7.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-react": "^6.3.1",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.1"
   }
 }

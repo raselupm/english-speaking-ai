@@ -1,7 +1,7 @@
 # Sophia – English Speaking Buddy (ages 4–16)
 
-A voice-first English speaking tutor for children. **Sophia** – a realistic 3D avatar with a natural neural voice and
-lip-sync – follows a **30-day plan**: the child picks their age, chooses today's lesson, allows the microphone and
+A voice-first English speaking tutor for children. **Sophia** – a friendly Siri-style voice orb with a natural neural voice and
+word-by-word captions – follows a **30-day plan**: the child picks their age, chooses today's lesson, allows the microphone and
 simply talks. Sophia teaches the day's words and "how to say it" sentence patterns, listens, corrects gently, shows
 karaoke captions, and marks the day **done** once the child has really *said* enough of the new words.
 
@@ -9,7 +9,7 @@ karaoke captions, and marks the day **done** once the child has really *said* en
 - **About the project (Bangla):** https://english-speaking-ai-app.porashona.bd
 
 The AI brain is an **open model running on your own machine** (gemma3:4b via [Ollama](https://ollama.com)) – no cloud AI,
-no API key, no subscription. Voice (Kokoro) and avatar run locally too. A cloud API or an assistant CLI can be chosen instead.
+no API key, no subscription. Voice (Kokoro) runs locally too. A cloud API or an assistant CLI can be chosen instead.
 
 ## Features
 - **30-day curriculum, 4 age tracks** – little (4–6), early (7–9), middle (10–13, the owner's Year 8 workbook), teen (14–16).
@@ -19,8 +19,8 @@ no API key, no subscription. Voice (Kokoro) and avatar run locally too. A cloud 
   (matched in code, not by the model).
 - **Fair completion** – a day completes only when enough target words were *spoken* and enough turns taken; the model can
   never mark a day done on its own.
-- **3D avatar + neural voice** with word-level lip-sync and captions; Sophia looks like a 9-year-old girl (`?kid=off`
-  for the original adult model). Falls back to a 2D face and the browser voice.
+- **Neural voice + Siri-style orb**: Sophia's voice with word-level karaoke captions. The orb glows and swells while the
+  child speaks, swirls while Sophia thinks and pulses while she talks. Falls back to the browser voice.
 - **Progress on the device** (home mode) or **per Google account** in SQLite (server mode).
 - **Kid-safe by design** – no personal-data questions, no tools for the model, logs never leave the machine.
 
@@ -36,7 +36,7 @@ Requirements: **Node 22.5+**, ~6 GB free disk, and **Chrome or Edge** (Brave, Fi
 browser speech recognition Sophia listens with).
 
 ```bash
-npm run setup     # first time: packages, 3D avatar + voices, Ollama + gemma3:4b (~3.3 GB). Nothing large is in git.
+npm run setup     # first time: packages, voices, Ollama + gemma3:4b (~3.3 GB). Nothing large is in git.
 npm start         # http://localhost:3000  (also starts the voice engine and Ollama if needed)
 npm test          # unit tests
 ```
@@ -48,7 +48,7 @@ Gemini). It downloads, runs one real test reply, and only then saves. Reopen it 
 Microphones need HTTPS or localhost. On the dev PC the app is served at https://english-speaking-ai.test through
 [Laravel Herd](https://herd.laravel.com) (`npm run herd:setup`, one time).
 
-Debug switches: `?avatar=2d`, `?kid=off`, `?voice=browser`, `?captions=neon|rainbow|bubble|bounce|zoom|wave`,
+Debug switches: `?voice=browser`, `?captions=neon|rainbow|bubble|bounce|zoom|wave`,
 `?preview=1` (all days open, nothing saved), `?debug=1` (`window.sunnySay('text')` simulates the child speaking).
 
 ## Run it on a server
@@ -85,7 +85,7 @@ Without it, `ADMIN_EMAILS` accounts can choose the brain in the setup screen.
 | Path | Role |
 |---|---|
 | `server/` | Node HTTP server (no framework): curriculum, prompts, LLM backends, TTS, auth, SQLite, logging |
-| `public/` | Browser app (plain JS, no build step): flow, 3D avatar, captions, progress, setup screen |
+| `public/` | Browser app (plain JS, no build step): flow, orb, captions, progress, setup screen |
 | `curriculum/` | Lesson data (JSON) – format in [`docs/CURRICULUM.md`](docs/CURRICULUM.md) |
 | `deploy/` | VPS deployment kit |
 | `site/` | Bangla explainer website (Cloudflare) |
@@ -103,6 +103,4 @@ More detail for contributors: [`CLAUDE.md`](CLAUDE.md) and [`docs/ARCHITECTURE.m
 ## Credits
 - Brain: [Gemma 3](https://ollama.com/library/gemma3) (Gemma Terms of Use) via [Ollama](https://ollama.com) (MIT)
 - Voice: [Kokoro-82M](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX-timestamped) (Apache-2.0) via [HeadTTS](https://github.com/met4citizen/HeadTTS) (MIT)
-- Avatar engine: [TalkingHead](https://github.com/met4citizen/TalkingHead) (MIT) + three.js (MIT)
-- Avatar model: `mpfb.glb` made with MakeHuman/MPFB (CC0)
 - Font: [Fredoka](https://fonts.google.com/specimen/Fredoka) (OFL), self-hosted via Fontsource

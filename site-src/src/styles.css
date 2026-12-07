@@ -1,0 +1,39 @@
+@import "tailwindcss" source(none);
+@source ".";
+@source "../../node_modules/motion-brew/dist";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Font only. Colours are Tailwind's default zinc palette (same as the app), light by default, dark via the `dark` class. */
+@theme {
+  --font-sans: "Noto Serif Bengali", "Noto Serif", Georgia, serif;
+}
+
+@layer base {
+  :root { color-scheme: light dark; }
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 font-sans text-[17px] leading-7 antialiased;
+  }
+  h1, h2, h3 { @apply font-extrabold leading-tight; }
+  a { @apply underline underline-offset-4 decoration-zinc-400 hover:decoration-current; }
+  code, pre { @apply font-mono; }
+  summary { list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[1180px] px-4; }
+  .section { @apply py-20; }
+  .kicker { @apply mb-1.5 inline-block text-sm font-bold text-zinc-500 dark:text-zinc-400; }
+  .h2 { @apply text-[clamp(1.8rem,3.6vw,2.6rem)] leading-tight; }
+  .lead { @apply max-w-[62ch] text-lg text-zinc-600 dark:text-zinc-400; }
+  .panel { @apply rounded-3xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900; }
+  .shot { @apply h-auto w-full rounded-2xl border border-zinc-200 shadow-xl shadow-zinc-900/10 dark:border-zinc-800 dark:shadow-black/40; }
+  .icon-box { @apply grid size-12 place-items-center rounded-2xl bg-zinc-100 text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100; }
+  .num-badge { @apply grid size-10 shrink-0 place-items-center rounded-full bg-zinc-900 text-lg font-extrabold text-white dark:bg-zinc-100 dark:text-zinc-900; }
+  .tag { @apply mb-2 inline-flex items-center gap-1.5 rounded-full px-3 py-0.5 text-sm font-bold; }
+  .code-block { @apply mt-2.5 overflow-x-auto rounded-xl border border-zinc-200 bg-zinc-100 p-4 text-sm leading-relaxed text-zinc-800 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-200; }
+  .table-cell { @apply border-b border-zinc-200 px-3.5 py-3 text-left align-top dark:border-zinc-800; }
+}

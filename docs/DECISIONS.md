@@ -45,7 +45,29 @@ CPU + q8 (`model_quantized.onnx`, 92 MB) – Node WebGPU in transformers.js is n
 ~2 s for a 5 s sentence; replies are streamed per sentence so the first audio comes sooner.
 Voice `af_heart` (Kokoro's top-rated); `af_bella` also installed. Owner approved the downloads.
 
-## 2026-12-05 – Realistic 3D avatar: TalkingHead + mpfb.glb (CC0)
+## 2026-12-07 – Three ways to choose the AI brain (owner decision)
+1. Hosted model on our server (default, nothing to install).
+2. Bring your own API key (OpenAI-compatible). The key is stored **only in the user's browser** (never on the server),
+   and the browser sends it with each chat call. Server calls the provider and never persists the key.
+3. Local model on the user's computer. The browser relays the model call: server builds the prompt and checks the
+   reply, the browser sends the prompt to the user's Ollama on localhost and posts the reply back. Model downloads and
+   progress run through the browser to that Ollama. Needs Ollama and OLLAMA_ORIGINS set to our site.
+Phases: A per-user brain settings + "Change model" screen; B bring-your-own-key; C local-model relay.
+
+## 2026-12-07 – React + Tailwind + motion-brew UI (owner decision)
+Motion Brew's components are React and Tailwind v4 only, so the app moved from plain JS to React (Vite). Every visible
+UI piece is a motion-brew component except the listening orb. motion-brew has no orb that can take the lesson's real
+state, and VoicePrompt runs its own demo words, so the orb was kept as the one exception (owner choice). The motion-brew
+AuthCard was not used on the login page: it always shows email/password and Apple/GitHub buttons this app cannot honour.
+"Landing" means the app's start screen (age, plan, day); the marketing hero is a later pass.
+
+## 2026-12-07 – 3D avatar removed; Siri-style orb instead (owner decision)
+The owner decided not to use the 3D avatar. The stage shows a CSS/JS orb whose animation follows the app state:
+listening = swells with the mic level (`--mic-level`, the same meter as before), speaking = pulse plus a bump per word.
+Dropping TalkingHead and three.js removes ~40 MB of dependencies and the 37 MB model; the 2D stage fallback went with it.
+`face.js` stays for the landing mascot only. The sections below about the 3D avatar and the kid avatar are history.
+
+## 2026-12-05 – Realistic 3D avatar: TalkingHead + mpfb.glb (CC0) (superseded 2026-12-07)
 TalkingHead (MIT) gives a full 3D head with ARKit/viseme blend shapes, idle motion, eye contact and gestures.
 Of its sample avatars only `mpfb.glb` (MakeHuman/MPFB) is CC0; Avaturn/AvatarSDK/VRoid/Ready Player Me samples are
 non-commercial only, so they were not used. Any Mixamo-rigged GLB with ARKit + Oculus viseme blend shapes can be swapped

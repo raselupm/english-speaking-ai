@@ -1,5 +1,35 @@
 # Changelog
 
+## Unreleased
+- **AI brain, Phase A** (see DECISIONS "Three ways to choose the AI brain"): every signed-in user can open "Your AI brain".
+  The server's hosted model is the default and needs nothing installed. The choice is saved per browser and sent as
+  `brain` on each `/api/chat`; the server accepts only `hosted` for now (`brain_mode_not_available` for the others).
+  `/api/me` reports `hostedModel`. "A model on your computer" shows as coming soon.
+- **AI brain, Phase C – a model on the user's computer**: the user's own Ollama, with model download and progress shown in
+  the brain screen. The browser calls Ollama on `127.0.0.1:11434`. The first `/api/chat` returns the prompt (`relay`),
+  the browser asks the local model, then sends the same request with `localReply`. The server applies the same reply
+  rules as for every brain. Ollama must allow this site: `OLLAMA_ORIGINS=<site address>`, then restart Ollama.
+- **AI brain, Phase B – your own key**: an OpenAI-compatible service (OpenRouter, OpenAI, Groq or another address) with
+  your key and model. The key is kept in this browser and sent with each chat call; the server uses it for that request
+  only and never saves or logs it. `POST /api/brain/test` checks it before saving. In server mode the service address must
+  be public https (loopback and private addresses are refused, so the server can't be pointed at its own network).
+- **UI rebuilt in React with motion-brew** (owner decision, 2026-12-07). The app now lives in `client/` (React 19, Vite,
+  Tailwind CSS v4). Every visible piece is a motion-brew component (`motion-brew@0.1.10`, MIT, from npm / motion-brew.com/mcp),
+  except the listening orb, which stays custom (no motion-brew piece can be driven by the lesson's real speech state).
+  Screens: landing (age, 30-day plan, Start asks for the mic), lesson stage (lesson engine ported from app.js), setup
+  (first run opens it automatically), login (Google only; the motion-brew AuthCard was not used because it shows
+  email/password fields this app does not support). The old `public/` app was removed. Progress keys and API unchanged.
+- Build: `npm run build` (also run by `npm run setup` and `prestart`). Not yet checked in a real browser.
+- **3D avatar removed** (owner decision). Deleted `public/js/avatar3d.mjs`, `public/js/kid.mjs` and the `mpfb.glb` asset;
+  removed `@met4citizen/talkinghead` and `three` from `package.json`, the importmap, the `/vendor/three` and
+  `/vendor/talkinghead` routes, and the avatar download in `scripts/fetch-assets.sh`. Debug switches `?avatar=2d` and
+  `?kid=off` are gone.
+- **Siri-style orb** replaces the stage visual (`public/js/app.js`, `public/styles.css`, `.orb*`): glossy sphere with
+  swirling colour blobs. It swells with the mic level while listening (lime glow), swirls faster while thinking, pulses
+  while Sophia talks (pink) and bumps on each spoken word. All of it is CSS driven by `data-phase`, plus `--mic-level`.
+- Speech now always plays through the Web Audio player (Kokoro segments + word timings). The browser-voice fallback is unchanged.
+- The 2D SVG face (`face.js`) is kept only for the landing mascot.
+
 ## 0.15.0 – 2026-12-06
 - **Renamed: Sunny → Sophia** in everything a child or parent sees or hears (UI, spoken lines, tutor prompt, curriculum
   prompts, login page, website – Bangla "সোফিয়া", docs). Internal names stay (`SunnyProgress`, `window.sunnySay`,

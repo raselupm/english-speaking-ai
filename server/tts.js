@@ -6,8 +6,8 @@
  * - We spawn node_modules/@met4citizen/headtts/modules/headtts-node.mjs with a generated config
  *   (REST only, 127.0.0.1:8882, CPU, q8 model) and restart it if it crashes.
  * - synthesize(text) splits the reply into sentence chunks (HeadTTS REST max is 500 chars) and returns
- *   [{ audio(base64 WAV), words, wtimes, wdurations, visemes, vtimes, vdurations }], which the browser
- *   plays through the 3D avatar (TalkingHead.speakAudio) for exact lip-sync and word-timed captions.
+ *   [{ audio(base64 WAV), words, wtimes, wdurations, ... }], which the browser plays with Web Audio;
+ *   the word timings drive the karaoke captions and the orb's pulses.
  * - Model files: Kokoro-82M-v1.0-ONNX-timestamped (q8, ~92 MB) auto-downloaded by transformers.js into
  *   node_modules/@huggingface/transformers/.cache on first run. Voices: tts/voices/*.bin.
  *

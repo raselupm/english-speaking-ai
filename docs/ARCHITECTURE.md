@@ -10,8 +10,8 @@
  │   lesson panel (word chips, patterns)     │◀─────┤     └─ bridge.js → `claude -p` (no tools)│
  │                                           │      │        fallback: offline.js              │
  │   reply ─ split into sentences ───────────┼─POST─▶  /api/tts → tts.js ──▶ HeadTTS :8882    │
- │   avatar3d.mjs (TalkingHead + three.js) ◀─┼──────┤     (Kokoro-82M, words+visemes+WAV)      │
- │     speakAudio → lip-sync + word captions │      │                                          │
+ │   Web Audio playback + orb pulses ◀───────┼──────┤     (Kokoro-82M, word timings + WAV)     │
+ │     → karaoke captions                    │      │                                          │
  │   clientlog.js ─ events ──────────────────┼─POST─▶  /api/log → logs/client-*.jsonl         │
  └───────────────────────────────────────────┘      │  logger.js → logs/server|chat-*.jsonl    │
        ▲ https://english-speaking-ai.test           └──────────────────────────────────────────┘
@@ -20,8 +20,8 @@
 
 ## Lesson loop (public/js/app.js)
 1. `beginLesson(day)` loads saved progress for that day, renders the lesson panel, `POST /api/start` → templated greeting.
-2. `speak(reply)`: split into sentence parts → `/api/tts` per part (sequential) → each part is queued on the avatar as soon
-   as it arrives (`Avatar3D.enqueue`), `finish()` fires when all audio has played → `startListening()`.
+2. `speak(reply)`: split into sentence parts → `/api/tts` per part (sequential) → each part is queued on the Web Audio
+   player as soon as it arrives (`createPlayer().enqueue`), `finish()` fires when all audio has played → `startListening()`.
 3. Child speaks (or types) → `handleUserText` → `POST /api/chat` with `{ day, wordsUsed, turns, complete, history, text }`.
 4. Server: `detectWords` finds newly said target words → system prompt includes the lesson, words said, words to focus on
    and the teaching method → `claude -p` → `evaluateProgress` (words ratio + min turns, optional model signal).
@@ -49,17 +49,15 @@ Phases: `idle → thinking → speaking → listening → thinking …` (+ `paus
 ## Speaking fallbacks
 | Situation | Voice | Face |
 |---|---|---|
-| normal | Kokoro (HeadTTS) | 3D TalkingHead, viseme lip-sync |
-| no WebGL / avatar load failed | Kokoro via Web Audio | 2D SVG face, word-timed mouth |
-| TTS down (2 failures) | browser speechSynthesis | 3D idle or 2D face |
+| normal | Kokoro (HeadTTS) | Web Audio playback, orb pulses, word captions |
+| TTS down (2 failures) | browser speechSynthesis | word captions by boundary events, orb pulses |
 
 ## Server pieces
 - `curriculum.js` – data + `detectWords` + `evaluateProgress`. Stateless.
 - `bridge.js` – one `claude -p` per turn, lean locked-down flags, 14 s × 2 attempts.
 - `tts.js` – spawns HeadTTS with a generated config (REST only, 127.0.0.1:8882, CPU, q8), warms it up, restarts on crash
   with backoff, chunks text ≤ 400 chars.
-- Static: `/vendor/three/*` and `/vendor/talkinghead/*` are served straight from `node_modules` (importmap in index.html);
-  `/avatars/*` and vendor files get a 7-day cache header; files are streamed.
+- Static: `/vendor/fredoka/*` is served straight from `node_modules` (Fontsource); vendor files get a 7-day cache header; files are streamed.
 
 ## Progress storage (public/js/progress.js)
 `localStorage["sunny.progress.v1"] = { version: 1, bands: { <bandId>: { days: { "<n>": { completed, completedAt, wordsUsed, turns, startedAt } } } } }`

@@ -1,8 +1,7 @@
 # TODO / open questions
 
 ## Needs owner input
-- [ ] Avatar look: the CC0 MakeHuman avatar is realistic but plain. A custom avatar (e.g. made in Avaturn or Character
-      Creator, exported with ARKit + Oculus visemes) would look friendlier – check commercial licence first.
+- [ ] Orb look: is the Siri-style orb the final stage visual, or should it get a face/character later?
 - [ ] Tutor name/personality ("Sophia" placeholder) and voice (`af_heart`; try `?kokoro=af_bella`). Male/female option?
 - [ ] Curriculum review by a teacher: word lists per age, completion ratios (`COMPLETION` in server/curriculum.js).
 - [ ] Should days unlock strictly in order, or let children jump ahead?

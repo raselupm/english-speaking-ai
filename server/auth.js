@@ -155,7 +155,7 @@ function isPublicPath(pathname) {
     pathname === '/login.html' ||
     pathname.startsWith('/auth/') ||
     pathname === '/api/me' ||
-    pathname === '/styles.css' ||
+    pathname.startsWith('/assets/') ||
     pathname.startsWith('/vendor/fredoka/') ||
     pathname.startsWith('/icons/') ||
     pathname === '/favicon.ico'
